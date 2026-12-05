@@ -1,0 +1,310 @@
+# yaml-language-server: $schema=../../engine/contracts/brief.schema.json
+#
+# Brief du site d'un spa à Lille proposant deux espaces privatifs, Marrakech et Bali.
+# Rédigé par un agent le 2026-12-05 à partir de la maquette (image de la page
+# d'accueil) et des 11 photos fournies (WhatsApp, 2026-12-03).
+#
+# RÈGLE : toute information sur le client est « proposed » tant que le
+# propriétaire ne l'a pas confirmée, ou « unknown » quand rien ne la fonde.
+# Aucune valeur de démonstration. Les vides sont listés dans
+# decisions/questions-client.md.
+#
+# Valeurs PROVISOIRES techniques (à remplacer, aucune n'est publiée) :
+#   - network.canonicalOrigin : « .internal » (nom non routable, réservé à
+#     l'usage privé) tant que le domaine réel n'est pas connu. Un domaine
+#     réservé « .example » est refusé par le moteur dès le mode draft pour un
+#     site réel (voir decisions/limites-moteur.md) ; ATTENTION, la validation
+#     release ne détecte pas « .internal » : à remplacer avant toute release ;
+#   - email.* : adresses « .internal », transport « capture » (boîte de
+#     recette locale). Ni le domaine web ni la maquette ne déterminent
+#     l'expéditeur ou le destinataire réels (invariant 5).
+schemaVersion: 1
+mode: preview
+
+site:
+  id: spa-lille
+
+identity:
+  # Nom lu sur la maquette, NON confirmé (voir le fait brand.name).
+  brand: Spa Center Lille
+  fictional: false
+  establishmentCountry: FR
+
+market:
+  audience: >-
+    Particuliers et couples de la métropole lilloise qui cherchent un moment de
+    détente privatisé (jacuzzi, hammam, sauna), ou une idée de cadeau.
+  targetCountries: [FR, BE]
+  objectives:
+    - Recevoir des demandes de disponibilité complètes (espace, date, nombre de personnes).
+    - Montrer, photos réelles à l'appui, ce que contient chacun des deux espaces.
+  differentiationFacts: [claim.privateSpaces]
+  primaryCta:
+    kind: contact-form
+    label:
+      fr: Demander une disponibilité
+
+offer:
+  kind: services
+  categories:
+    - id: marrakech
+      label: { fr: Espace Marrakech }
+    - id: bali
+      label: { fr: Espace Bali }
+  exclusions: []
+  pricingFact: offer.pricing
+  availabilityFact: booking.url
+
+network:
+  canonicalOrigin: https://www.spa-lille.internal
+  redirectDomains: []
+  previewOrigin: null
+
+email:
+  publicContactFact: contact.email
+  recipient: demandes@spa-lille.internal
+  from: formulaire@mail.spa-lille.internal
+  sendingDomain: mail.spa-lille.internal
+  replyTo: submitter
+  transport: capture
+
+form:
+  enabled: true
+
+i18n:
+  defaultLocale: fr
+  locales: [fr]
+  missingTranslation: omit
+
+design:
+  references: []
+  antiReferences:
+    - Images retouchées ou générées (eau « améliorée », ciel ajouté, agrandissement génératif).
+    - Prix barrés, pourcentages de remise et créneaux de démonstration.
+    - Promesses de paiement en ligne ou de réservation sécurisée sans outil réel.
+    - Texte en dégradé, verre dépoli, halos lumineux, animation identique sur chaque section.
+  brandConstraints:
+    - Site en français uniquement (version anglaise seulement sur demande du propriétaire).
+    - Ton chaleureux et précis ; aucune affirmation non confirmée (équipements, durées, prix, capacité).
+    - Accent manuscrit limité à un ou deux mots par écran, jamais un paragraphe.
+    - Pas de logo dessiné qui se ferait passer pour celui du client ; logotype typographique provisoire.
+  availableResources:
+    - Maquette de la page d'accueil (image) — référence de structure et d'ambiance, pas un actif.
+    - 11 photos du client (WhatsApp, 1086 × 1448, sans EXIF) — 6 Bali, 5 Marrakech ; droits demandés, non approuvées.
+    - Aucun logo fourni à ce jour.
+  allowGeneratedIllustrations: false
+  motion: subtle
+  selectedDirection: null
+  renderApproval: null
+
+hosting:
+  profile: vps-nginx
+  phpVersion: '8.4'
+
+privacy:
+  processing:
+    - purpose: Répondre aux demandes de disponibilité et de cartes cadeaux envoyées par le formulaire.
+      recipients: [Équipe du spa (à confirmer)]
+      retentionFact: privacy.contactRetention
+  thirdPartyTools: []
+  analytics: none
+
+delivery:
+  scope:
+    - Accueil, pages Espace Marrakech et Espace Bali, Infos pratiques, demande de disponibilité (formulaire et pages de résultat), mentions légales, confidentialité, 404. Français uniquement.
+  reviewer: null
+  publicationAuthorization: null
+
+facts:
+  # ── Identité ────────────────────────────────────────────────────────────
+  brand.name:
+    value: Spa Center Lille
+    status: proposed
+    sourceRefs: ['maquette:accueil (image jointe, 2026-12-05)']
+    publication: public
+  place.city:
+    value: Lille
+    status: proposed
+    sourceRefs: ['maquette:accueil (image jointe, 2026-12-05)']
+    publication: public
+  place.address:
+    value: null
+    status: unknown
+    sourceRefs: []
+    publication: public
+  place.access:
+    value: null
+    status: unknown
+    sourceRefs: []
+    publication: public
+  place.hours:
+    value: null
+    status: unknown
+    sourceRefs: []
+    publication: public
+  contact.email:
+    value: null
+    status: unknown
+    sourceRefs: []
+    publication: public
+  contact.phone:
+    value: null
+    status: unknown
+    sourceRefs: []
+    publication: public
+
+  # ── Espaces (d'après les photos ; à confirmer) ──────────────────────────
+  claim.privateSpaces:
+    value: Espaces privatifs
+    status: proposed
+    sourceRefs: ['maquette:accueil (bandeau « Espaces 100 % privatifs »)']
+    publication: public
+  space.marrakech.equipment:
+    value:
+      jacuzzi: Jacuzzi
+      sauna: Sauna (cabine à porte vitrée rouge)
+      hammam: Hammam
+      douche: Douche
+      repos: Coin repos avec lit en fer forgé et décor oriental
+    status: proposed
+    sourceRefs: ['photos:Espace marrakech (WhatsApp, 2026-12-03)']
+    publication: public
+    # Une inscription sur la vitre du sauna évoque une cabine infrarouge : à confirmer.
+  space.bali.equipment:
+    value:
+      jacuzzi: Jacuzzi
+      hammam: Hammam carrelé
+      sauna: Sauna en bois
+      massage: Lit de massage
+      vegetal: Mur végétal
+      eau: Salle d'eau (douche à deux colonnes, lavabo)
+    status: proposed
+    sourceRefs: ['photos:Espace BAli (WhatsApp, 2026-12-03)']
+    publication: public
+  space.marrakech.capacity:
+    value: null
+    status: unknown
+    sourceRefs: []
+    publication: public
+  space.bali.capacity:
+    value: null
+    status: unknown
+    sourceRefs: []
+    publication: public
+  space.marrakech.massage:
+    value: null
+    status: unknown
+    sourceRefs: []
+    publication: public
+    # Aucune table de massage visible sur les photos de Marrakech : à demander.
+
+  # ── Offre, prix, réservation ────────────────────────────────────────────
+  offer.durations:
+    value: null
+    status: unknown
+    sourceRefs: []
+    publication: public
+  offer.pricing:
+    value: null
+    status: unknown
+    sourceRefs: []
+    publication: public
+  offer.lastMinute:
+    value: null
+    status: unknown
+    sourceRefs: []
+    publication: public
+  booking.url:
+    value: null
+    status: unknown
+    sourceRefs: []
+    publication: public
+  booking.accountUrl:
+    value: null
+    status: unknown
+    sourceRefs: []
+    publication: public
+  booking.conditions:
+    value: null
+    status: unknown
+    sourceRefs: []
+    publication: public
+  booking.cancellation:
+    value: null
+    status: unknown
+    sourceRefs: []
+    publication: public
+  payment.methods:
+    value: null
+    status: unknown
+    sourceRefs: []
+    publication: public
+  giftcards.offer:
+    value: null
+    status: unknown
+    sourceRefs: []
+    publication: public
+  giftcards.url:
+    value: null
+    status: unknown
+    sourceRefs: []
+    publication: public
+  visit.rules:
+    value: null
+    status: unknown
+    sourceRefs: []
+    publication: public
+  visit.provided:
+    value: null
+    status: unknown
+    sourceRefs: []
+    publication: public
+
+  # ── Données personnelles ────────────────────────────────────────────────
+  privacy.contactRetention:
+    value: null
+    status: unknown
+    sourceRefs: []
+    publication: public
+  privacy.controller:
+    value: null
+    status: unknown
+    sourceRefs: []
+    publication: public
+
+  # ── Mentions légales ────────────────────────────────────────────────────
+  legal.name:
+    value: null
+    status: unknown
+    sourceRefs: []
+    publication: public
+  legal.form:
+    value: null
+    status: unknown
+    sourceRefs: []
+    publication: public
+  legal.address:
+    value: null
+    status: unknown
+    sourceRefs: []
+    publication: public
+  legal.publisher:
+    value: null
+    status: unknown
+    sourceRefs: []
+    publication: public
+  legal.hostingProvider:
+    value: null
+    status: unknown
+    sourceRefs: []
+    publication: public
+  legal.registration:
+    value: null
+    status: unknown
+    sourceRefs: []
+    publication: public
+  legal.vatId:
+    value: null
+    status: unknown
+    sourceRefs: []
+    publication: public
