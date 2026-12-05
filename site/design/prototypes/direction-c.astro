@@ -1,0 +1,60 @@
+---
+/**
+ * PROTOTYPE — Piste C « Carte d'embarquement ». Non publiable : injecté hors
+ * production seulement. Le motif « voyage » devient la structure : chaque
+ * espace est une carte d'embarquement dont les champs sont des faits du brief.
+ * Réglages : variété 4 · densité 7 · mouvement 2 (design.motion: subtle).
+ */
+import { Font } from 'astro:assets';
+import config from 'virtual:factory/config';
+import '../directions/embarquement.css';
+import Photo from '../../src/components/Photo.astro';
+import Fact from '../../src/components/Fact.astro';
+import Provisional from '../../src/components/Provisional.astro';
+import { equipment, spaces } from '../../src/content/site.ts';
+const list = Object.values(spaces);
+const code = { marrakech: 'RAK', bali: 'DPS' } as const;
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Prototype C — Carte d’embarquement</title>
+    <Font cssVariable="--font-plex-condensed" preload={[{ weight: 600, style: 'normal' }]} />
+    <Font cssVariable="--font-public-sans" />
+  </head>
+  <body class="dir-embarquement">
+    <p class="proto-note">Prototype de direction C « Carte d’embarquement » — variété 4 · densité 7 · mouvement 2. Contenu réel, photos en attente d’approbation. Codes RAK et DPS : codes d’aéroports réels, purement décoratifs.</p>
+    <header class="c-header">
+      <a class="c-logo" href="#top">{config.brand}</a>
+      <nav aria-label="Navigation principale"><ul><li><a href="/marrakech/">Marrakech</a></li><li><a href="/bali/">Bali</a></li><li><a href="/infos-pratiques/">Infos</a></li><li><a class="c-cta" href="/contact/">Demander une disponibilité</a></li></ul></nav>
+    </header>
+    <main id="top">
+      <section class="c-hero">
+        <p class="c-board">Départs depuis <Fact k="place.city" /></p>
+        <h1>Choisissez votre destination.</h1>
+        <p class="c-lead">Deux espaces bien-être <Provisional k="claim.privateSpaces" />, deux décors : le Maroc et l’Indonésie, sans quitter Lille.</p>
+      </section>
+      <ul class="c-passes">
+        {list.map((s) => (
+          <li class="c-pass">
+            <div class="c-pass-main">
+              <p class="c-route"><span>LIL</span><span class="c-arrow" aria-hidden="true"></span><span>{code[s.id]}</span></p>
+              <h2>{s.name}</h2>
+              <dl>
+                <div><dt>Équipements</dt><dd>{equipment(config, s.equipmentFact).map((e) => e.label).join(' · ')} <Provisional k={s.equipmentFact} /></dd></div>
+                <div><dt>Durées</dt><dd><Fact k="offer.durations" /></dd></div>
+                <div><dt>Tarif</dt><dd><Fact k="offer.pricing" /></dd></div>
+                <div><dt>Passagers</dt><dd><Fact k={s.capacityFact} /></dd></div>
+              </dl>
+              <a class="c-cta" href={`/contact/?espace=${s.id}`}>Demander une disponibilité</a>
+            </div>
+            <div class="c-pass-stub"><Photo photo={s.photos[0]!} sizes="20rem" /></div>
+          </li>
+        ))}
+      </ul>
+    </main>
+  </body>
+</html>

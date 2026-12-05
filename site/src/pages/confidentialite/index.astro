@@ -1,0 +1,20 @@
+---
+/** Politique de confidentialité du formulaire. Finalité : brief (privacy.processing) ; durée et responsable : faits. */
+import Site from '../../layouts/Site.astro';
+import Fact from '../../components/Fact.astro';
+---
+<Site title="Confidentialité" description="Comment sont traitées les informations envoyées par le formulaire de demande." path="/confidentialite/" current="privacy">
+  <div class="page narrow prose">
+    <h1>Confidentialité</h1>
+    <h2>Ce que contient ce site</h2>
+    <p>Ce site ne dépose aucun cookie, n’utilise aucun outil de mesure d’audience et ne charge aucun contenu depuis un autre site.</p>
+    <h2>Le formulaire de demande</h2>
+    <p>Les informations saisies dans le formulaire (demande, espace, date, nombre de personnes, durée, nom, adresse e-mail, téléphone, précisions) servent uniquement à répondre aux demandes de disponibilité et de cartes cadeaux. Elles sont transmises par e-mail à l’équipe du spa. Elles ne sont ni revendues ni utilisées pour de la prospection.</p>
+    <dl class="facts">
+      <div><dt>Responsable du traitement</dt><dd><Fact k="privacy.controller" /></dd></div>
+      <div><dt>Durée de conservation</dt><dd><Fact k="privacy.contactRetention" /></dd></div>
+    </dl>
+    <h2>Vos droits</h2>
+    <p>Vous pouvez demander l’accès à vos données, leur rectification ou leur effacement, et vous opposer à leur traitement, en écrivant au responsable du traitement. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).</p>
+  </div>
+</Site>

@@ -1,0 +1,63 @@
+---
+/** Page de détail d'un espace : photos, équipements (faits), durées et tarifs (faits), demande. */
+import config from 'virtual:factory/config';
+import Site from '../layouts/Site.astro';
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import Fact from './Fact.astro';
+import Provisional from './Provisional.astro';
+import { bookingHref, equipment, equipmentIcon, spaces, type SpaceId } from '../content/site.ts';
+
+interface Props { id: SpaceId }
+const s = spaces[Astro.props.id];
+const other = Object.values(spaces).find((o) => o.id !== s.id)!;
+const items = equipment(config, s.equipmentFact);
+const [lead, ...gallery] = s.photos;
+---
+
+<Site title={`Espace ${s.name}`} description={`L’espace ${s.name} à Lille : ${s.tagline}`} path={s.path} current={s.id}>
+  <section class:list={['space-hero', `space-${s.id}`]} aria-labelledby="space-title">
+    <div class="space-hero-copy">
+      <h1 id="space-title" data-motion="enter">{s.name}</h1>
+      <p class="space-tagline">{s.tagline}</p>
+      {s.intro.map((p) => <p>{p}</p>)}
+      <p class="destination-actions">
+        <a class="button" href={bookingHref(config, s.id)}>Demander une disponibilité<Icon name="arrow" /></a>
+      </p>
+    </div>
+    <div class="space-hero-media">
+      <Photo photo={lead!} sizes="(min-width: 64em) 40vw, 100vw" eager />
+    </div>
+  </section>
+
+  <section class="space-section" aria-labelledby="equipment-title">
+    <h2 id="equipment-title">Dans l’espace {s.name} <Provisional k={s.equipmentFact} /></h2>
+    {items.length > 0 ? (
+      <ul class="equipment" data-motion="stagger">
+        {items.map((e) => <li><Icon name={equipmentIcon[e.key] ?? 'jacuzzi'} /><span>{e.label}</span></li>)}
+      </ul>
+    ) : <p><Fact k={s.equipmentFact} /></p>}
+  </section>
+
+  <section class="space-gallery" aria-labelledby="gallery-title">
+    <h2 id="gallery-title" class="visually-hidden">Photos de l’espace {s.name}</h2>
+    <ul class="gallery">
+      {gallery.map((p) => <li><Photo photo={p} sizes="(min-width: 64em) 22vw, (min-width: 40em) 45vw, 100vw" /></li>)}
+    </ul>
+  </section>
+
+  <section class="space-section space-facts" aria-labelledby="terms-title">
+    <h2 id="terms-title">Durées, tarifs et capacité</h2>
+    <dl class="facts">
+      <div><dt><Icon name="clock" />Durées proposées</dt><dd><Fact k="offer.durations" /></dd></div>
+      <div><dt><Icon name="ticket" />Tarifs</dt><dd><Fact k="offer.pricing" /></dd></div>
+      <div><dt><Icon name="people" />Nombre de personnes</dt><dd><Fact k={s.capacityFact} /></dd></div>
+    </dl>
+    <p class="facts-note">Pour connaître ces éléments dès maintenant, posez la question dans votre demande.</p>
+  </section>
+
+  <section class="space-next" aria-labelledby="next-title">
+    <h2 id="next-title">Prolonger le voyage</h2>
+    <p><a class="text-link" href={other.path}>Voir aussi l’espace {other.name}<Icon name="arrow" /></a></p>
+  </section>
+</Site>

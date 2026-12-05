@@ -1,0 +1,17 @@
+---
+import Site from '../layouts/Site.astro';
+import { results } from '../content/contact.ts';
+interface Props { kind: 'accepted' | 'invalid' | 'unavailable'; path: string }
+const { kind, path } = Astro.props;
+const r = results[kind];
+---
+<Site title={r.title} description={r.h1} path={path} noindex>
+  <div class="page narrow result">
+    <h1>{r.h1}</h1>
+    {r.body.map((p) => <p>{p}</p>)}
+    <p class="result-actions">
+      {kind !== 'accepted' && <a class="button" href="/contact/">{results.back}</a>}
+      <a class="text-link" href="/">{results.home}</a>
+    </p>
+  </div>
+</Site>

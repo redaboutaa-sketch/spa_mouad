@@ -1,0 +1,49 @@
+---
+/**
+ * Informations pratiques : uniquement des faits du brief. Tant qu'un fait
+ * n'est pas fourni, la préversion affiche un vide signalé ; la production
+ * n'affiche rien (et la release exige les faits publics confirmés).
+ */
+import Site from '../../layouts/Site.astro';
+import Fact from '../../components/Fact.astro';
+import Icon from '../../components/Icon.astro';
+import type { IconName } from '../../content/site.ts';
+
+const rows: Array<{ icon: IconName; label: string; k: string }> = [
+  { icon: 'pin', label: 'Adresse', k: 'place.address' },
+  { icon: 'plane', label: 'Accès et stationnement', k: 'place.access' },
+  { icon: 'clock', label: 'Horaires', k: 'place.hours' },
+  { icon: 'phone', label: 'Téléphone', k: 'contact.phone' },
+  { icon: 'mail', label: 'E-mail', k: 'contact.email' },
+];
+const visit: Array<{ label: string; k: string }> = [
+  { label: 'Durées proposées', k: 'offer.durations' },
+  { label: 'Tarifs', k: 'offer.pricing' },
+  { label: 'Ce qui est fourni sur place', k: 'visit.provided' },
+  { label: 'Règles de l’espace', k: 'visit.rules' },
+  { label: 'Conditions de réservation', k: 'booking.conditions' },
+  { label: 'Annulation et report', k: 'booking.cancellation' },
+  { label: 'Moyens de paiement', k: 'payment.methods' },
+];
+---
+<Site title="Infos pratiques" description="Adresse, horaires, déroulé d’une séance et conditions de réservation des espaces Marrakech et Bali." path="/infos-pratiques/" current="infos">
+  <div class="page">
+    <h1 data-motion="enter">Infos pratiques</h1>
+    <p class="lead">Tout ce qu’il faut savoir avant de venir. Une question reste sans réponse ? Posez-la dans votre demande.</p>
+    <div class="infos-grid">
+      <section aria-labelledby="where-title">
+        <h2 id="where-title">Venir au spa</h2>
+        <dl class="facts">
+          {rows.map((r) => <div><dt><Icon name={r.icon} />{r.label}</dt><dd><Fact k={r.k} /></dd></div>)}
+        </dl>
+      </section>
+      <section aria-labelledby="visit-title">
+        <h2 id="visit-title">Votre séance</h2>
+        <dl class="facts">
+          {visit.map((r) => <div><dt>{r.label}</dt><dd><Fact k={r.k} /></dd></div>)}
+        </dl>
+      </section>
+    </div>
+    <p class="page-actions"><a class="button" href="/contact/">Demander une disponibilité<Icon name="arrow" /></a></p>
+  </div>
+</Site>

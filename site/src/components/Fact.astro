@@ -1,0 +1,21 @@
+---
+/**
+ * Affiche un fait public du brief. Fait « proposed » : valeur + mention « à
+ * confirmer » (préversion seulement : le moteur ne projette jamais un fait non
+ * confirmé en production). Fait absent : en préversion, un vide signalé ; en
+ * production, rien.
+ */
+import config from 'virtual:factory/config';
+import { chrome } from '../content/site.ts';
+
+interface Props { k: string; as?: 'span' | 'p' }
+const { k, as: Tag = 'span' } = Astro.props;
+const f = config.facts[k];
+const value = f && typeof f.value !== 'object' ? String(f.value) : null;
+const preview = config.target === 'preview';
+---
+{value ? (
+  <Tag class="fact">{value}{f!.provisional && <> <span class="provisional">{chrome.provisional}</span></>}</Tag>
+) : preview ? (
+  <Tag class="fact-missing">{chrome.missing}</Tag>
+) : null}

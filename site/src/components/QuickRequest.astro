@@ -1,0 +1,38 @@
+---
+/**
+ * Demande rapide (la « barre de recherche » de la maquette). Ce n'est PAS une
+ * recherche de disponibilités : il n'existe aucune donnée de disponibilité sur
+ * un site statique. Le formulaire envoie, par GET, l'espace, la date et le
+ * nombre de personnes vers la page de demande, qui les reprend (avec
+ * JavaScript) dans le formulaire complet.
+ */
+import Icon from './Icon.astro';
+import { routes, spaces } from '../content/site.ts';
+interface Props { id?: string }
+const { id = 'qr' } = Astro.props;
+---
+<form class="quick" method="get" action={routes.contact} aria-label="Demande de disponibilité">
+  <div class="quick-field">
+    <Icon name="ticket" />
+    <label for={`${id}-espace`}>Espace</label>
+    <select id={`${id}-espace`} name="espace">
+      <option value="indifferent">L’un ou l’autre</option>
+      {Object.values(spaces).map((s) => <option value={s.id}>{s.name}</option>)}
+    </select>
+  </div>
+  <div class="quick-field">
+    <Icon name="calendar" />
+    <label for={`${id}-date`}>Date souhaitée</label>
+    <input id={`${id}-date`} name="date" type="text" inputmode="numeric" maxlength="60" placeholder="jj/mm/aaaa" autocomplete="off" />
+  </div>
+  <div class="quick-field">
+    <Icon name="people" />
+    <label for={`${id}-participants`}>Personnes</label>
+    <select id={`${id}-participants`} name="participants">
+      <option value="p1">1 personne</option>
+      <option value="p2" selected>2 personnes</option>
+      <option value="p3_plus">3 ou plus</option>
+    </select>
+  </div>
+  <button class="button quick-submit" type="submit">Demander une disponibilité<Icon name="arrow" /></button>
+</form>

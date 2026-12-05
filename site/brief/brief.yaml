@@ -240,9 +240,9 @@ facts:
     sourceRefs: []
     publication: public
   giftcards.offer:
-    value: null
-    status: unknown
-    sourceRefs: []
+    value: Cartes cadeaux proposées
+    status: proposed
+    sourceRefs: ['maquette:accueil (menu et bandeau « Cartes cadeaux disponibles »)']
     publication: public
   giftcards.url:
     value: null

@@ -1,0 +1,29 @@
+# Provenance du code d'interface et des fichiers tiers du site du spa.
+# Aucun composant n'est repris d'une bibliothèque (shadcn/ui, Magic UI…) :
+# tous sont écrits pour le site en .astro + CSS, sans React ni Tailwind.
+# React Bits et Aceternity : exclus (pas de décision du propriétaire).
+# Les polices copiées dans design/fonts/ (OFL-1.1) ne figurent pas ici : ce
+# registre ne reconnaît que des licences de code. Leur provenance est dans
+# decisions/2026-12-05-polices.md — voir aussi decisions/limites-moteur.md.
+schemaVersion: 1
+components:
+  pages-du-site:
+    files:
+      - src/layouts/Site.astro
+      - src/components/SpacePage.astro
+      - src/components/RequestForm.astro
+      - src/components/QuickRequest.astro
+      - src/components/Photo.astro
+      - src/components/Fact.astro
+      - src/components/Provisional.astro
+      - src/components/Result.astro
+      - src/styles/site.css
+    origin: original
+  icones:
+    files: [src/components/Icon.astro]
+    origin: original
+    changes: Icônes dessinées pour le site (grille 24, trait 1,5) ; aucun jeu d'icônes tiers.
+  formulaire-script:
+    files: [src/scripts/contact-form.ts]
+    origin: original
+    changes: Repris de la fixture A du template (même usine), complété par le préremplissage depuis l'adresse.

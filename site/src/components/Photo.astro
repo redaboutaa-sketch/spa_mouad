@@ -1,0 +1,45 @@
+---
+/**
+ * Photo du registre d'actifs. Seuls les actifs PUBLIABLES (approuvés par le
+ * propriétaire, droits établis, scan à jour) sont exposés par le moteur ; tant
+ * qu'une photo ne l'est pas, la préversion affiche un cadre « photo en
+ * attente » avec une légende, et la production n'affiche rien.
+ * Transformations : redimensionnement, recadrage (object-fit) et conversion
+ * AVIF/WebP par le pipeline d'images d'Astro — aucune retouche.
+ */
+import { Picture } from 'astro:assets';
+import config from 'virtual:factory/config';
+import assets from 'virtual:factory/assets';
+import type { PhotoRef } from '../content/site.ts';
+
+interface Props {
+  photo: PhotoRef;
+  sizes: string;
+  widths?: number[];
+  class?: string;
+  /** Point focal du recadrage (classe CSS), ex. « focus-low ». */
+  focus?: string;
+  eager?: boolean;
+}
+const { photo, sizes, widths = [360, 540, 720, 1086], class: cls, focus, eager = false } = Astro.props;
+const a = assets[photo.id];
+const preview = config.target === 'preview';
+---
+{a ? (
+  <Picture
+    src={a.src}
+    alt={a.decorative ? '' : (a.alt.fr ?? '')}
+    widths={widths}
+    sizes={sizes}
+    formats={['avif', 'webp']}
+    fallbackFormat="jpg"
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+    decoding="async"
+    class:list={['photo', focus, cls]}
+  />
+) : preview ? (
+  <span class:list={['photo', 'photo-pending', cls]} role="img" aria-label={`Photo en attente d’approbation : ${photo.label}`}>
+    <span class="photo-pending-text" aria-hidden="true"><span>Photo en attente</span>{photo.label}</span>
+  </span>
+) : null}

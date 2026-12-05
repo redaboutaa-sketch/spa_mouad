@@ -1,0 +1,50 @@
+# Pistes de direction — site du spa (Lille)
+
+Trois pistes, jugées sur le contenu réel (faits du brief, photos en attente
+d'approbation affichées comme des cadres). Le **choix est le vôtre**
+(`design.selectedDirection` dans `brief/brief.yaml`) ; rien n'est inscrit à
+votre place. Mode de surface (Impeccable) : « Persuade » pour l'accueil et les
+pages d'espace, « Read » pour les infos pratiques et les pages légales.
+
+Les prototypes sont servis hors production sous `/prototypes/<nom>/` (le
+moteur n'injecte que `design/prototypes/*.astro` ; les feuilles de style des
+pistes vivent ici, dans `design/directions/`).
+
+| Piste | Où la voir | Variété | Densité | Mouvement | `design.motion` |
+|---|---|---|---|---|---|
+| **A — Carnet de voyage** (proche de la maquette) | le site lui-même (`/`, `/marrakech/`, …) — `src/styles/site.css` | 5 | 4 | 3 | `subtle` |
+| **B — Nuit tiède** | `/prototypes/direction-b/` — `nuit-tiede.css` | 7 | 3 | 4 | `subtle` |
+| **C — Carte d'embarquement** | `/prototypes/direction-c/` — `embarquement.css` | 4 | 7 | 2 | `subtle` |
+
+## A — Carnet de voyage
+Reprend la maquette : fond crème, brun cacao, or et ocre, titres à empattements
+(Fraunces), accent manuscrit sur un seul mot (« d’évasion », Parisienne), motif
+voyage discret (avion + trajet en pointillés, billet comme pictogramme de
+« destination »). Héros sombre avec photo à droite, demande rapide en pilule à
+cheval sur le bas du héros, deux cartes destinations côte à côte.
+Écarts voulus avec la maquette : pas de dégradé sur les boutons (ocre plein,
+contraste AA), pas de photo plein cadre sous le texte (lisibilité, et la photo
+source fait 1086 px de large), pas de bandeau de réassurance à cinq promesses,
+pas de bloc « Last Moment ».
+
+## B — Nuit tiède
+Réinterprétation : le spa se vit le soir, à la lumière des lanternes. Fond
+presque noir et chaud, titres Newsreader légers et italiques, très grands ;
+chaque espace est un chapitre pleine largeur, alternant texte et triptyque de
+photos (asymétrie). Couleur d'accent différente par espace (lanterne pour
+Marrakech, feuille pour Bali). Aucun motif de billet ; l'évasion passe par la
+lumière et l'échelle typographique. Risque : les photos très contrastées
+(traitement HDR du téléphone) ressortent fortement sur fond sombre.
+
+## C — Carte d'embarquement
+Réinterprétation : le motif « voyage » devient la structure. Chaque espace est
+une carte d'embarquement (trajet LIL → RAK / DPS, champs Équipements, Durées,
+Tarif, Passagers) dont les champs sont des faits du brief — les vides restent
+visibles. Typographie condensée en capitales (IBM Plex Sans Condensed),
+sable, bleu canard et terre cuite, plus dense. Risque : ton plus ludique que
+« spa », et les codes d'aéroport sont réels (décoratifs, à valider).
+
+## Ce que les trois partagent
+Pas de texte en dégradé, pas de verre dépoli, pas de halo ; animation : un seul
+`data-motion="enter"` par page (accroche), `stagger` sur les destinations et
+les équipements, un `reveal` (carte cadeau) sur l'accueil.

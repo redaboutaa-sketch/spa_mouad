@@ -1,0 +1,25 @@
+---
+/** Mentions légales (LCEN, art. 6). Uniquement des faits du brief ; les vides restent signalés en préversion. */
+import Site from '../../layouts/Site.astro';
+import Fact from '../../components/Fact.astro';
+const rows = [
+  { label: 'Raison sociale', k: 'legal.name' },
+  { label: 'Forme juridique', k: 'legal.form' },
+  { label: 'Siège', k: 'legal.address' },
+  { label: 'Immatriculation', k: 'legal.registration' },
+  { label: 'N° de TVA intracommunautaire', k: 'legal.vatId' },
+  { label: 'Directeur ou directrice de la publication', k: 'legal.publisher' },
+  { label: 'Hébergeur', k: 'legal.hostingProvider' },
+];
+---
+<Site title="Mentions légales" description="Mentions légales du site." path="/mentions-legales/" current="legal">
+  <div class="page narrow prose">
+    <h1>Mentions légales</h1>
+    <h2>Éditeur du site</h2>
+    <dl class="facts">{rows.map((r) => <div><dt>{r.label}</dt><dd><Fact k={r.k} /></dd></div>)}</dl>
+    <h2>Photographies</h2>
+    <p>Les photographies des espaces ont été fournies par le spa. Toute reproduction est soumise à son autorisation.</p>
+    <h2>Polices de caractères</h2>
+    <p>Fraunces, Parisienne et Public Sans, sous licence SIL Open Font License 1.1, hébergées avec le site.</p>
+  </div>
+</Site>

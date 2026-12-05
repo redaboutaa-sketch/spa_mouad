@@ -1,0 +1,8 @@
+---
+/** Mention « à confirmer » pour un fait proposé (préversion uniquement). */
+import config from 'virtual:factory/config';
+import { chrome } from '../content/site.ts';
+interface Props { k: string }
+const f = config.facts[Astro.props.k];
+---
+{f?.provisional && <span class="provisional">{chrome.provisional}</span>}

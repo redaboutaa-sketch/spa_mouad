@@ -1,0 +1,60 @@
+---
+/**
+ * Formulaire de demande. Fonctionne SANS JavaScript (POST classique vers
+ * l'endpoint du moteur, puis page de résultat). Le script ajoute la validation
+ * immédiate, l'envoi sans rechargement et le préremplissage depuis l'adresse.
+ */
+import form from 'virtual:factory/form';
+import { contact as t } from '../content/contact.ts';
+
+if (!form) throw new Error('le site exige un contrat de formulaire (content/form.yaml)');
+const clientData = JSON.stringify({ contract: form.server, endpoint: form.endpoint, messages: { errors: t.errors, accepted: t.accepted, unavailable: t.unavailable, network: t.network, summary: t.summary, sending: t.sending, submit: t.submit } });
+const group = (n: string) => (['demande', 'espace', 'date', 'participants', 'duree'].includes(n) ? 'visit' : 'you');
+const fields = form.contract.fields;
+---
+<div class="status" data-form-status role="status" aria-live="polite" tabindex="-1" hidden></div>
+<form class="form" method="post" action={form.endpoint} novalidate data-contact-form data-client={clientData}>
+  <div class="summary" data-form-summary tabindex="-1" hidden>
+    <h2>{t.summary}</h2>
+    <ul data-form-summary-list></ul>
+  </div>
+  <input type="hidden" name="locale" value="fr" />
+  {(['visit', 'you'] as const).map((g) => (
+    <fieldset class:list={['form-group', `form-group-${g}`]}>
+      <legend>{g === 'visit' ? 'Votre venue' : 'Vos coordonnées'}</legend>
+      {fields.filter((f) => group(f.name) === g).map((f) => {
+        const hintId = f.hint ? `${f.name}-hint` : undefined;
+        const errId = `${f.name}-error`;
+        const describedBy = [hintId, errId].filter(Boolean).join(' ');
+        return (
+          <div class:list={['field', `field-${f.name}`]}>
+            <label for={f.name}>{f.label.fr} {!f.required && <span class="optional">{t.optional}</span>}</label>
+            {f.hint?.fr && <p class="hint" id={hintId}>{f.hint.fr}</p>}
+            {f.kind === 'textarea' ? (
+              <textarea id={f.name} name={f.name} required={f.required} maxlength={f.maxLength} rows="4" aria-describedby={describedBy} />
+            ) : f.kind === 'select' ? (
+              <select id={f.name} name={f.name} required={f.required} aria-describedby={describedBy}>
+                <option value="">{t.choose}</option>
+                {f.options?.map((o) => <option value={o.value}>{o.label.fr}</option>)}
+              </select>
+            ) : (
+              <input id={f.name} name={f.name} type={f.kind === 'tel' ? 'tel' : f.kind === 'email' ? 'email' : 'text'} required={f.required} maxlength={f.maxLength} autocomplete={f.autocomplete} inputmode={f.kind === 'tel' ? 'tel' : undefined} aria-describedby={describedBy} spellcheck={f.kind === 'email' ? 'false' : undefined} />
+            )}
+            <p class="error" id={errId} data-error-for={f.name}></p>
+          </div>
+        );
+      })}
+    </fieldset>
+  ))}
+  <div class="trap" aria-hidden="true">
+    <label for={form.contract.honeypot}>Ne pas remplir</label>
+    <input id={form.contract.honeypot} name={form.contract.honeypot} type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <p class="form-actions"><button class="button" type="submit" data-submit>{t.submit}</button></p>
+</form>
+
+<script>
+  import { initContactForm, prefillFromLocation } from '../scripts/contact-form.ts';
+  prefillFromLocation();
+  initContactForm();
+</script>

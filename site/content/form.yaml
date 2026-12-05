@@ -1,0 +1,80 @@
+# Formulaire de demande de disponibilité (et de carte cadeau).
+# Contrat partagé JS/PHP : voir engine/form/contract.ts. Le serveur fait foi.
+#
+# Limites du moteur (decisions/limites-moteur.md) :
+#  - pas de type « date » : la date est un champ texte avec consigne de format ;
+#  - les options d'un select sont fixées ici, pas lues dans les faits : la
+#    durée reste un champ libre tant que les durées proposées ne sont pas
+#    confirmées (fait offer.durations), puis deviendra un select.
+# Le nombre de personnes ne présume pas de la capacité des espaces (inconnue).
+fields:
+  - name: demande
+    kind: select
+    required: true
+    maxLength: 20
+    label: { fr: Votre demande }
+    options:
+      - { value: disponibilite, label: { fr: Une disponibilité pour un espace } }
+      - { value: carte_cadeau, label: { fr: Une carte cadeau } }
+      - { value: question, label: { fr: Une autre question } }
+  - name: espace
+    kind: select
+    required: false
+    maxLength: 20
+    label: { fr: Espace }
+    options:
+      - { value: marrakech, label: { fr: Espace Marrakech } }
+      - { value: bali, label: { fr: Espace Bali } }
+      - { value: indifferent, label: { fr: L’un ou l’autre } }
+  - name: date
+    kind: text
+    required: false
+    maxLength: 60
+    label: { fr: Date souhaitée }
+    hint: { fr: 'Au format jj/mm/aaaa. Si vous êtes flexible, indiquez plusieurs dates ou une période.' }
+  - name: participants
+    kind: select
+    required: false
+    maxLength: 10
+    label: { fr: Nombre de personnes }
+    options:
+      - { value: p1, label: { fr: 1 personne } }
+      - { value: p2, label: { fr: 2 personnes } }
+      - { value: p3_plus, label: { fr: 3 personnes ou plus } }
+  - name: duree
+    kind: text
+    required: false
+    maxLength: 60
+    label: { fr: Durée souhaitée }
+    hint: { fr: 'Par exemple : 2 heures. Nous vous indiquerons les formules possibles.' }
+  - name: name
+    kind: text
+    required: true
+    maxLength: 120
+    autocomplete: name
+    label: { fr: Nom et prénom }
+  - name: email
+    kind: email
+    required: true
+    maxLength: 254
+    autocomplete: email
+    label: { fr: Adresse e-mail }
+    hint: { fr: 'Pour vous répondre, rien d’autre.' }
+  - name: phone
+    kind: tel
+    required: false
+    maxLength: 30
+    autocomplete: tel
+    label: { fr: Téléphone }
+    hint: { fr: Si vous préférez être rappelé. }
+  - name: message
+    kind: textarea
+    required: false
+    maxLength: 2000
+    label: { fr: Précisions }
+    hint: { fr: 'Heure d’arrivée souhaitée, occasion, montant d’une carte cadeau…' }
+honeypot: website
+results:
+  fr: { accepted: /contact/envoye/, invalid: /contact/a-corriger/, unavailable: /contact/indisponible/ }
+subject:
+  fr: Demande via le site du spa

@@ -1,0 +1,113 @@
+---
+/**
+ * Gabarit du site du spa. Lit uniquement la configuration résolue
+ * (virtual:factory/config) : jamais le brief, jamais d'adresse interne.
+ * Navigation MPA ; le menu « Nos univers » est un <details>, utilisable sans
+ * JavaScript (le script ne fait que le refermer avec Échap ou un clic ailleurs).
+ */
+import { Font } from 'astro:assets';
+import config from 'virtual:factory/config';
+import '../styles/site.css';
+import Icon from '../components/Icon.astro';
+import Fact from '../components/Fact.astro';
+import { brandName, bookingHref, chrome, routes, spaces } from '../content/site.ts';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  current?: 'home' | 'marrakech' | 'bali' | 'infos' | 'contact' | 'legal' | 'privacy';
+  noindex?: boolean;
+}
+const { title, description, path, current, noindex = false } = Astro.props;
+const brand = brandName(config);
+const abs = (p: string) => new URL(p, config.origin).href;
+const fullTitle = current === 'home' ? `${brand} — ${title}` : `${title} — ${brand}`;
+const inSpaces = current === 'marrakech' || current === 'bali';
+---
+
+<!doctype html>
+<html lang="fr" data-motion-level={config.motion}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content={config.indexable && !noindex ? 'index, follow' : 'noindex, nofollow'} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f6efe4" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:url" content={abs(path)} />
+    <link rel="canonical" href={abs(path)} />
+    <Font cssVariable="--font-fraunces" preload={[{ weight: '100 900', style: 'normal' }]} />
+    <Font cssVariable="--font-public-sans" preload={[{ weight: '100 900', style: 'normal' }]} />
+    <Font cssVariable="--font-parisienne" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="visually-hidden skip" href="#contenu">{chrome.skip}</a>
+    {config.target === 'preview' && <p class="preview-banner">{chrome.preview}</p>}
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="logotype" href={routes.home} aria-label={`${brand} — accueil`} aria-current={current === 'home' ? 'page' : undefined}>
+          <span class="logotype-name">{brand.replace(/\s*Lille$/i, '')}</span>
+          <span class="logotype-city">Lille</span>
+        </a>
+        <nav class="nav" aria-label={chrome.nav.main}>
+          <ul class="nav-list">
+            <li class="nav-spaces">
+              <details class="menu" data-menu>
+                <summary class:list={['nav-link', { 'is-current': inSpaces }]}>{chrome.nav.spaces}<Icon name="chevron" class="menu-chevron" /></summary>
+                <ul class="menu-panel">
+                  {Object.values(spaces).map((s) => (
+                    <li><a class="menu-link" href={s.path} aria-current={current === s.id ? 'page' : undefined}>Espace {s.name}</a></li>
+                  ))}
+                </ul>
+              </details>
+            </li>
+            <li><a class="nav-link" href={routes.infos} aria-current={current === 'infos' ? 'page' : undefined}>{chrome.nav.infos}</a></li>
+            <li><a class="nav-link" href={routes.giftcards}>{chrome.nav.giftcards}</a></li>
+            <li><a class="button button-small" href={bookingHref(config)} aria-current={current === 'contact' ? 'page' : undefined}><Icon name="calendar" />{chrome.nav.book}</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenu" tabindex="-1"><slot /></main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <p class="logotype logotype-footer"><span class="logotype-name">{brand.replace(/\s*Lille$/i, '')}</span><span class="logotype-city">Lille</span></p>
+          <p class="footer-address"><Icon name="pin" /><Fact k="place.address" /></p>
+          <p class="footer-note">{chrome.footer.note}</p>
+        </div>
+        <nav class="footer-nav" aria-label="Pied de page">
+          <ul>
+            {Object.values(spaces).map((s) => <li><a href={s.path}>Espace {s.name}</a></li>)}
+            <li><a href={routes.infos}>{chrome.nav.infos}</a></li>
+            <li><a href={routes.contact}>Demander une disponibilité</a></li>
+          </ul>
+          <ul>
+            <li><a href={routes.legal} aria-current={current === 'legal' ? 'page' : undefined}>{chrome.footer.legal}</a></li>
+            <li><a href={routes.privacy} aria-current={current === 'privacy' ? 'page' : undefined}>{chrome.footer.privacy}</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<script>
+  // Amélioration seulement : refermer le menu « Nos univers » (Échap, clic ailleurs).
+  const menus = [...document.querySelectorAll<HTMLDetailsElement>('[data-menu]')];
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    for (const m of menus) if (m.open) { m.open = false; m.querySelector('summary')?.focus(); }
+  });
+  document.addEventListener('click', (e) => {
+    for (const m of menus) if (m.open && !m.contains(e.target as Node)) m.open = false;
+  });
+</script>

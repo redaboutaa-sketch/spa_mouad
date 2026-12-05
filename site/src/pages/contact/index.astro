@@ -1,0 +1,39 @@
+---
+import config from 'virtual:factory/config';
+import Site from '../../layouts/Site.astro';
+import RequestForm from '../../components/RequestForm.astro';
+import Fact from '../../components/Fact.astro';
+import Icon from '../../components/Icon.astro';
+import Provisional from '../../components/Provisional.astro';
+import { contact as t } from '../../content/contact.ts';
+
+const gift = config.facts['giftcards.offer'];
+---
+<Site title={t.title} description={t.description} path="/contact/" current="contact">
+  <div class="page contact-layout">
+    <div class="contact-main">
+      <h1 data-motion="enter">{t.h1}</h1>
+      <p class="lead">{t.intro}</p>
+      <RequestForm />
+    </div>
+    <aside class="contact-side">
+      {gift && (
+        <section class="side-block" id="cartes-cadeaux" aria-labelledby="gift-title">
+          <h2 id="gift-title"><Icon name="gift" />{t.giftTitle} <Provisional k="giftcards.offer" /></h2>
+          <p>{t.giftBody}</p>
+        </section>
+      )}
+      <section class="side-block" aria-labelledby="direct-title">
+        <h2 id="direct-title">{t.directTitle}</h2>
+        <p><Icon name="phone" /><Fact k="contact.phone" /></p>
+        <p><Icon name="mail" /><Fact k="contact.email" /></p>
+      </section>
+      <section class="side-block" aria-labelledby="privacy-title">
+        <h2 id="privacy-title"><Icon name="lock" />{t.privacyTitle}</h2>
+        <p>{t.privacy}</p>
+        <p>{t.retention} <Fact k="privacy.contactRetention" /></p>
+        <p><a class="text-link" href="/confidentialite/">Politique de confidentialité</a></p>
+      </section>
+    </aside>
+  </div>
+</Site>
