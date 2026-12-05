@@ -39,8 +39,7 @@ const [lead, ...gallery] = s.photos;
     ) : <p><Fact k={s.equipmentFact} /></p>}
   </section>
 
-  <section class="space-gallery" aria-labelledby="gallery-title">
-    <h2 id="gallery-title" class="visually-hidden">Photos de l’espace {s.name}</h2>
+  <section class="space-gallery" aria-label={`Photos de l’espace ${s.name}`}>
     <ul class="gallery">
       {gallery.map((p) => <li><Photo photo={p} sizes="(min-width: 64em) 22vw, (min-width: 40em) 45vw, 100vw" /></li>)}
     </ul>

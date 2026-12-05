@@ -18,7 +18,7 @@
 .b-hero h1 { margin: 0; font-family: var(--font-newsreader), Georgia, serif; font-weight: 300; font-size: clamp(2.6rem, 1.5rem + 5vw, 6rem); line-height: 1.02; letter-spacing: -0.02em; }
 .b-hero em { color: var(--lantern); }
 .b-lead { max-width: 44ch; color: var(--text-2); font-size: 1.2rem; margin: 0; }
-.b-hero-photos { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1rem; align-items: end; }
+.b-hero-photos { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1rem; align-items: end; }
 .b-hero-photos > * { aspect-ratio: 3 / 4; }
 .b-hero-photos .b-ph-2 { aspect-ratio: 4 / 5; margin-bottom: 3rem; }
 .dir-nuit .photo { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -35,14 +35,15 @@
 .b-space-text ul { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 2rem; }
 .b-space-text li { padding: 0.4rem 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
 .b-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--lantern) !important; }
-.b-space-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+.b-space-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
 .b-space-photos > * { aspect-ratio: 3 / 4; }
 .b-request { padding: clamp(3rem, 8vw, 7rem) clamp(1.25rem, 5vw, 4rem); display: grid; gap: 1rem; justify-items: start; background: var(--bg-2); }
 .b-request h2 { margin: 0; font-family: var(--font-newsreader), Georgia, serif; font-weight: 300; font-size: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
 .b-request p { margin: 0; max-width: 50ch; color: var(--text-2); }
 @media (min-width: 64em) {
-  .b-hero { grid-template-columns: 1.1fr 1fr; align-items: center; }
+  .b-hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; }
   .b-hero-photos { grid-column: 2; grid-row: 1 / span 2; }
-  .b-space { grid-template-columns: 1fr 1.3fr; align-items: center; }
+  .b-space { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-items: center; }
   .b-flip .b-space-text { order: 2; }
 }
+.dir-nuit .photo-pending-text, .b-hero h1, .b-space h2 { overflow-wrap: anywhere; } .b-space-text ul { columns: 1; } @media (min-width: 40em) { .b-space-text ul { columns: 2; } }

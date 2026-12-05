@@ -89,6 +89,8 @@ h3 {
   line-height: 1.12;
   letter-spacing: -0.01em;
   text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
   margin: 0;
   color: var(--ink);
 }
@@ -430,6 +432,7 @@ picture {
 }
 
 .photo-pending-text {
+  overflow-wrap: anywhere;
   display: grid;
   gap: var(--space-1);
   max-width: 22ch;
@@ -529,7 +532,7 @@ picture {
 
 .quick-field {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   column-gap: var(--space-3);
 }
@@ -601,6 +604,7 @@ picture {
 }
 
 .destination-list {
+  grid-template-columns: minmax(0, 1fr);
   display: grid;
   gap: var(--space-6);
   margin: 0;
@@ -784,7 +788,7 @@ picture {
 
 .equipment {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
   gap: var(--space-3) var(--space-6);
   margin: 0;
   padding: 0;
@@ -1180,11 +1184,17 @@ picture {
   }
 
   .hero-media {
+    position: relative;
     grid-column: 2;
     grid-row: 1;
     aspect-ratio: auto;
     max-height: none;
     min-height: 34rem;
+  }
+
+  .hero-media > .photo:not(.photo-pending) {
+    position: absolute;
+    inset: 0;
   }
 
   .hero-copy {
@@ -1277,4 +1287,27 @@ picture {
   .footer-nav ul {
     justify-content: flex-end;
   }
+}
+
+/* Cadres « photo en attente » : le texte agrandi peut dépasser le format. */
+:where(.hero-media, .destination-media, .space-hero-media, .gallery li):has(.photo-pending) {
+  overflow: visible;
+}
+
+:where(.hero-media, .destination-media, .space-hero-media, .gallery li) .photo-pending {
+  min-height: 100%;
+  height: auto;
+}
+
+.destination-body,
+.space-hero-copy,
+.footer-inner > *,
+.contact-layout > * {
+  min-width: 0;
+}
+
+.button,
+.text-link,
+.nav-link {
+  overflow-wrap: anywhere;
 }

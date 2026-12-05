@@ -1,4 +1,23 @@
-# Décisions du site
+# Décisions — site du spa (Lille)
 
-| Date | Décision | Par | Porte |
-|---|---|---|---|
+Ce registre ne contient que des décisions **prises par une personne identifiée**.
+Un agent n'y inscrit pas de décision à la place du propriétaire. Les choix
+techniques de l'agent (traductions de la maquette) sont consignés à part, comme
+propositions : `2026-12-05-traduction-maquette.md`.
+
+| Date | Décision | Par | Porte | État |
+|---|---|---|---|---|
+| — | Choix de la piste de direction (A, B ou C — `design/directions/README.md`) → `design.selectedDirection` | Propriétaire | G2 — direction | **En attente** |
+| — | Approbation du rendu final (`design.renderApproval`) après revue des captures | Propriétaire | G2 — rendu | **En attente** |
+| — | Approbation de chacune des 11 photos et de ses droits (`assets/registry.yaml`) ; exclusion proposée de `bali-wc` | Propriétaire | G4 — actifs | **En attente** |
+| — | Logo (fourni avec ses droits) ou maintien du logotype typographique provisoire | Propriétaire | G4 — actifs | **En attente** |
+| — | « Last Moment » : (a) lien vers l'outil de réservation, (b) bloc éditorial daté mis à jour à la main, (c) retiré | Propriétaire | Contenu | **En attente** — retiré en attendant |
+| — | URL de l'outil de réservation (et de l'espace client, de la vente de cartes cadeaux) | Propriétaire | Faits | **En attente** — liens vers la demande en attendant |
+| — | Confirmation des faits (`questions-client.md`) | Propriétaire | Faits | **En attente** |
+
+Documents :
+- `questions-client.md` — les questions à poser au client.
+- `2026-12-05-traduction-maquette.md` — maquette → réalisation dans l'usine.
+- `2026-12-05-polices.md` — polices et leur provenance.
+- `limites-moteur.md` — limites du moteur rencontrées, à remonter à l'usine.
+- `critique-2026-12-05.md` — critique du premier rendu complet.
