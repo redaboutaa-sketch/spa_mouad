@@ -4,10 +4,14 @@ import Site from '../../layouts/Site.astro';
 import RequestForm from '../../components/RequestForm.astro';
 import Fact from '../../components/Fact.astro';
 import Icon from '../../components/Icon.astro';
-import Provisional from '../../components/Provisional.astro';
 import { contact as t } from '../../content/contact.ts';
 
 const gift = config.facts['giftcards.offer'];
+// Liens directs seulement si le fait est projeté (préversion : « à confirmer »).
+const phone = config.facts['contact.phone'];
+const email = config.facts['contact.email'];
+const tel = typeof phone?.value === 'string' ? phone.value.replace(/\s+/g, '').replace(/^0/, '+33') : null;
+const mail = typeof email?.value === 'string' && /^[^@\s]+@[^@\s]+$/.test(email.value) ? email.value : null;
 ---
 <Site title={t.title} description={t.description} path="/contact/" current="contact">
   <div class="page contact-layout">
@@ -19,14 +23,15 @@ const gift = config.facts['giftcards.offer'];
     <aside class="contact-side">
       {gift && (
         <section class="side-block" id="cartes-cadeaux" aria-labelledby="gift-title">
-          <h2 id="gift-title"><Icon name="gift" />{t.giftTitle} <Provisional k="giftcards.offer" /></h2>
+          <h2 id="gift-title"><Icon name="gift" />{t.giftTitle}</h2>
+          <p><Fact k="giftcards.offer" />.</p>
           <p>{t.giftBody}</p>
         </section>
       )}
       <section class="side-block" aria-labelledby="direct-title">
         <h2 id="direct-title">{t.directTitle}</h2>
-        <p><Icon name="phone" /><Fact k="contact.phone" /></p>
-        <p><Icon name="mail" /><Fact k="contact.email" /></p>
+        <p><Icon name="phone" />{tel ? <a href={`tel:${tel}`}><Fact k="contact.phone" /></a> : <Fact k="contact.phone" />}</p>
+        <p><Icon name="mail" />{mail ? <a href={`mailto:${mail}`}><Fact k="contact.email" /></a> : <Fact k="contact.email" />}</p>
       </section>
       <section class="side-block" aria-labelledby="privacy-title">
         <h2 id="privacy-title"><Icon name="lock" />{t.privacyTitle}</h2>

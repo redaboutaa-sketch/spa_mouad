@@ -7,13 +7,14 @@ propositions : `2026-12-05-traduction-maquette.md`.
 
 | Date | Décision | Par | Porte | État |
 |---|---|---|---|---|
-| — | Choix de la piste de direction (A, B ou C — `design/directions/README.md`) → `design.selectedDirection` | Propriétaire | G2 — direction | **En attente** |
+| 2026-12-05 | Piste **A — Carnet de voyage** retenue (`design.selectedDirection`) ; ce choix n'approuve pas le rendu | Propriétaire du dépôt (message du 2026-12-05) | G2 — direction | **Décidé** |
 | — | Approbation du rendu final (`design.renderApproval`) après revue des captures | Propriétaire | G2 — rendu | **En attente** |
 | — | Approbation de chacune des 11 photos et de ses droits (`assets/registry.yaml`) ; exclusion proposée de `bali-wc` | Propriétaire | G4 — actifs | **En attente** |
 | — | Logo (fourni avec ses droits) ou maintien du logotype typographique provisoire | Propriétaire | G4 — actifs | **En attente** |
 | — | « Last Moment » : (a) lien vers l'outil de réservation, (b) bloc éditorial daté mis à jour à la main, (c) retiré | Propriétaire | Contenu | **En attente** — retiré en attendant |
 | — | URL de l'outil de réservation (et de l'espace client, de la vente de cartes cadeaux) | Propriétaire | Faits | **En attente** — liens vers la demande en attendant |
-| — | Confirmation des faits (`questions-client.md`) | Propriétaire | Faits | **En attente** |
+| — | Confirmation des faits (`questions-client.md`) — ceux repris de l'ancien site (indiqué par le propriétaire du dépôt le 2026-12-05) restent `proposed` | Propriétaire | Faits | **En attente** |
+| — | Boîte qui reçoit les demandes (`email.recipient`) et transport SMTP : l'adresse publique de l'ancien site n'en décide pas (invariant 5) | Propriétaire | Faits | **En attente** — capture locale |
 
 Documents :
 - `questions-client.md` — les questions à poser au client.

@@ -186,6 +186,12 @@ main:focus {
   opacity: 0.85;
 }
 
+/* Adresse e-mail et valeurs longues : couper plutôt que déborder (texte à 200 %). */
+.fact,
+.fact-list > li {
+  overflow-wrap: anywhere;
+}
+
 .fact-missing {
   display: inline-block;
   padding: 0.05em 0.6em;
@@ -848,6 +854,8 @@ picture {
 }
 
 .facts dt {
+  hyphens: auto;
+  overflow-wrap: anywhere;
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -861,6 +869,33 @@ picture {
 .facts dd {
   margin: 0;
   font-variant-numeric: tabular-nums;
+}
+
+.fact-list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fact-list > li {
+  position: relative;
+  padding-inline-start: 1.1em;
+}
+
+.fact-list > li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.7em;
+  width: 0.45em;
+  height: 1px;
+  background: var(--ochre);
+}
+
+.fact-list > .fact-list-flag::before {
+  content: none;
 }
 
 .facts-note {
@@ -946,6 +981,8 @@ picture {
 }
 
 .form-group {
+  /* Un fieldset garde sinon la largeur de son contenu le plus large (texte à 200 %). */
+  min-inline-size: 0;
   margin: 0;
   padding: var(--space-5);
   border: 1px solid var(--line);
@@ -956,6 +993,9 @@ picture {
 }
 
 .form-group legend {
+  max-width: 100%;
+  hyphens: auto;
+  overflow-wrap: anywhere;
   padding: 0 var(--space-2);
   font-family: var(--font-display);
   font-size: 1.3rem;
@@ -985,6 +1025,8 @@ picture {
 .field select,
 .field textarea {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: 48px;
   padding: 0.6rem 0.75rem;
   border: 1px solid #a8927a;

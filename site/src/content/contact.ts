@@ -25,7 +25,7 @@ export const contact = {
   unavailable: 'L’envoi est momentanément impossible. Vos saisies sont conservées : réessayez plus tard, ou contactez directement le spa.',
   network: 'La connexion a échoué. Vos saisies sont conservées : réessayez, ou contactez directement le spa.',
   giftTitle: 'Cartes cadeaux',
-  giftBody: 'Pour offrir un moment dans l’un des deux espaces, choisissez « Une carte cadeau » dans le formulaire et précisez l’occasion ou le montant souhaité. Le spa vous indiquera les modalités.',
+  giftBody: 'Pour offrir un moment dans l’un des deux espaces, choisissez « Une carte cadeau » dans le formulaire et précisez l’occasion ou le montant souhaité : le spa vous recontacte.',
   directTitle: 'Contacter le spa',
   privacyTitle: 'Vos données',
   privacy: 'Les informations de ce formulaire servent uniquement à répondre à votre demande. Elles ne sont ni revendues ni utilisées pour de la prospection.',

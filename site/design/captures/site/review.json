@@ -1,6 +1,6 @@
 {
   "browser": "chromium (voir sortie)",
-  "date": "2026-12-05T14:22:47.089Z",
+  "date": "2026-12-05T18:10:03.370Z",
   "report": [
     {
       "page": "/",
@@ -64,28 +64,28 @@
       "capture": "contact-360.png"
     },
     {
-      "page": "/prototypes/direction-b/",
+      "page": "/mentions-legales/",
       "viewport": "360",
       "overflow": 0,
       "small": [],
-      "body": 19.2,
+      "body": 17,
       "fonts": [
-        "Newsreader",
+        "Fraunces",
         "Public Sans"
       ],
-      "capture": "prototypes_direction-b-360.png"
+      "capture": "mentions-legales-360.png"
     },
     {
-      "page": "/prototypes/direction-c/",
+      "page": "/confidentialite/",
       "viewport": "360",
       "overflow": 0,
       "small": [],
-      "body": 16,
+      "body": 17,
       "fonts": [
-        "IBM Plex Sans Condensed",
+        "Fraunces",
         "Public Sans"
       ],
-      "capture": "prototypes_direction-c-360.png"
+      "capture": "confidentialite-360.png"
     },
     {
       "page": "/",
@@ -149,28 +149,28 @@
       "capture": "contact-390.png"
     },
     {
-      "page": "/prototypes/direction-b/",
+      "page": "/mentions-legales/",
       "viewport": "390",
       "overflow": 0,
       "small": [],
-      "body": 19.2,
+      "body": 17,
       "fonts": [
-        "Newsreader",
+        "Fraunces",
         "Public Sans"
       ],
-      "capture": "prototypes_direction-b-390.png"
+      "capture": "mentions-legales-390.png"
     },
     {
-      "page": "/prototypes/direction-c/",
+      "page": "/confidentialite/",
       "viewport": "390",
       "overflow": 0,
       "small": [],
-      "body": 16,
+      "body": 17,
       "fonts": [
-        "IBM Plex Sans Condensed",
+        "Fraunces",
         "Public Sans"
       ],
-      "capture": "prototypes_direction-c-390.png"
+      "capture": "confidentialite-390.png"
     },
     {
       "page": "/",
@@ -234,28 +234,28 @@
       "capture": "contact-768.png"
     },
     {
-      "page": "/prototypes/direction-b/",
+      "page": "/mentions-legales/",
       "viewport": "768",
       "overflow": 0,
       "small": [],
-      "body": 19.2,
+      "body": 17,
       "fonts": [
-        "Newsreader",
+        "Fraunces",
         "Public Sans"
       ],
-      "capture": "prototypes_direction-b-768.png"
+      "capture": "mentions-legales-768.png"
     },
     {
-      "page": "/prototypes/direction-c/",
+      "page": "/confidentialite/",
       "viewport": "768",
       "overflow": 0,
       "small": [],
-      "body": 16,
+      "body": 17,
       "fonts": [
-        "IBM Plex Sans Condensed",
+        "Fraunces",
         "Public Sans"
       ],
-      "capture": "prototypes_direction-c-768.png"
+      "capture": "confidentialite-768.png"
     },
     {
       "page": "/",
@@ -319,28 +319,28 @@
       "capture": "contact-1440.png"
     },
     {
-      "page": "/prototypes/direction-b/",
+      "page": "/mentions-legales/",
       "viewport": "1440",
       "overflow": 0,
       "small": [],
-      "body": 19.2,
+      "body": 17,
       "fonts": [
-        "Newsreader",
+        "Fraunces",
         "Public Sans"
       ],
-      "capture": "prototypes_direction-b-1440.png"
+      "capture": "mentions-legales-1440.png"
     },
     {
-      "page": "/prototypes/direction-c/",
+      "page": "/confidentialite/",
       "viewport": "1440",
       "overflow": 0,
       "small": [],
-      "body": 16,
+      "body": 17,
       "fonts": [
-        "IBM Plex Sans Condensed",
+        "Fraunces",
         "Public Sans"
       ],
-      "capture": "prototypes_direction-c-1440.png"
+      "capture": "confidentialite-1440.png"
     }
   ],
   "problems": []

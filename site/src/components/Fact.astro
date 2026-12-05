@@ -11,10 +11,14 @@ import { chrome } from '../content/site.ts';
 interface Props { k: string; as?: 'span' | 'p' }
 const { k, as: Tag = 'span' } = Astro.props;
 const f = config.facts[k];
-const value = f && typeof f.value !== 'object' ? String(f.value) : null;
+const value = f && f.value !== null && typeof f.value !== 'object' ? String(f.value) : null;
+// Fait structuré (objet clé → texte) : rendu en liste, dans l'ordre du brief.
+const list = f && f.value && typeof f.value === 'object' ? Object.values(f.value) : null;
 const preview = config.target === 'preview';
 ---
-{value ? (
+{list && list.length > 0 ? (
+  <ul class="fact-list">{list.map((v) => <li>{v}</li>)}{f!.provisional && <li class="fact-list-flag"><span class="provisional">{chrome.provisional}</span></li>}</ul>
+) : value ? (
   <Tag class="fact">{value}{f!.provisional && <> <span class="provisional">{chrome.provisional}</span></>}</Tag>
 ) : preview ? (
   <Tag class="fact-missing">{chrome.missing}</Tag>

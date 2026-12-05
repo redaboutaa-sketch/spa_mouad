@@ -4,6 +4,7 @@ import Site from '../layouts/Site.astro';
 import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
 import Provisional from '../components/Provisional.astro';
+import Fact from '../components/Fact.astro';
 import QuickRequest from '../components/QuickRequest.astro';
 import { bookingHref, equipment, equipmentIcon, routes, spaces } from '../content/site.ts';
 
@@ -65,8 +66,8 @@ const gift = config.facts['giftcards.offer'];
     <section class="gift" aria-labelledby="gift-title" data-motion="reveal">
       <Icon name="gift" class="gift-icon" />
       <div>
-        <h2 id="gift-title">Offrir une évasion <Provisional k="giftcards.offer" /></h2>
-        <p>Une carte cadeau pour l’espace Marrakech ou l’espace Bali : faites-en la demande, le spa vous indique les modalités.</p>
+        <h2 id="gift-title">Offrir une évasion</h2>
+        <p>Une carte cadeau pour l’espace Marrakech ou l’espace Bali. <Fact k="giftcards.offer" />.</p>
       </div>
       <a class="button button-ghost" href={routes.giftcards}>Demander une carte cadeau</a>
     </section>

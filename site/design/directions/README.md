@@ -1,9 +1,10 @@
 # Pistes de direction — site du spa (Lille)
 
 Trois pistes, jugées sur le contenu réel (faits du brief, photos en attente
-d'approbation affichées comme des cadres). Le **choix est le vôtre**
-(`design.selectedDirection` dans `brief/brief.yaml`) ; rien n'est inscrit à
-votre place. Mode de surface (Impeccable) : « Persuade » pour l'accueil et les
+d'approbation affichées comme des cadres). **Piste A retenue** par le
+propriétaire du dépôt le 2026-12-05 (`design.selectedDirection`). Les
+prototypes B et C sont conservés comme trace de la comparaison ; le rendu
+final reste à approuver (`design.renderApproval`). Mode de surface (Impeccable) : « Persuade » pour l'accueil et les
 pages d'espace, « Read » pour les infos pratiques et les pages légales.
 
 Les prototypes sont servis hors production sous `/prototypes/<nom>/` (le
