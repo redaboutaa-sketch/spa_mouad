@@ -62,7 +62,7 @@ offer:
 network:
   canonicalOrigin: https://www.spa-lille.internal
   redirectDomains: []
-  previewOrigin: null
+  previewOrigin: https://spa.beaverdata.eu
 
 email:
   publicContactFact: contact.email
