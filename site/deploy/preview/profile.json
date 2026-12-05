@@ -1,6 +1,6 @@
 {
-  "releaseRoot": "/srv/spa-lille/current",
-  "varDir": "/srv/spa-lille/var",
+  "releaseRoot": "/opt/spa-mouad/current",
+  "varDir": "/opt/spa-mouad/var",
   "fastcgiPass": "spa-lille-preview-php:9000",
   "listen": 8080,
   "tls": null,

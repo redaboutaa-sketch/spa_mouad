@@ -1,5 +1,5 @@
 # Préversion du site du spa sur le VPS, derrière le Traefik existant.
-# À copier dans /srv/spa-lille/deploy/ (hors des releases) avec nginx-entry.conf
+# À copier dans /opt/spa-mouad/deploy/ (hors des releases) avec nginx-entry.conf
 # et un fichier .env (voir README.md). Ne remplace aucun service existant :
 # deux conteneurs dédiés, un réseau interne dédié, branchement sur traefik-public.
 #
@@ -17,10 +17,10 @@ services:
       FACTORY_CAPTURE_SMTP_USER: preversion
       FACTORY_CAPTURE_SMTP_PASSWORD: preversion
     volumes:
-      - /srv/spa-lille:/srv/spa-lille:ro
-      - /srv/spa-lille/var:/srv/spa-lille/var
+      - /opt/spa-mouad:/opt/spa-mouad:ro
+      - /opt/spa-mouad/var:/opt/spa-mouad/var
       # Pool PHP-FPM de la release active (relu au redémarrage de ce conteneur).
-      - /srv/spa-lille/current/config/php-fpm/pool.conf:/usr/local/etc/php-fpm.d/zz-factory.conf:ro
+      - /opt/spa-mouad/current/config/php-fpm/pool.conf:/usr/local/etc/php-fpm.d/zz-factory.conf:ro
     networks: [internal]
 
   nginx:
@@ -29,7 +29,7 @@ services:
     restart: unless-stopped
     depends_on: [php]
     volumes:
-      - /srv/spa-lille:/srv/spa-lille:ro
+      - /opt/spa-mouad:/opt/spa-mouad:ro
       - ./nginx-entry.conf:/etc/nginx/conf.d/default.conf:ro
     # Accès local seulement, pour le contrôle de santé de factory-deploy.
     ports:

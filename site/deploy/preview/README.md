@@ -11,12 +11,12 @@ le propriétaire, sur sa demande explicite (préversion, 2026-12-05).
 
 Conséquences : on ne touche ni au nginx ni au PHP de l'hôte, ni à Traefik. Le
 site tourne dans deux conteneurs dédiés (images de la recette de l'usine, PHP
-8.4), sous `/srv/spa-lille/`, branchés sur `traefik-public` par labels.
+8.4), sous `/opt/spa-mouad/`, branchés sur `traefik-public` par labels.
 
 ## Fichiers
 | Fichier | Rôle |
 |---|---|
-| `profile.json` | profil de release : racine `/srv/spa-lille/current`, PHP joint par `spa-lille-preview-php:9000`, écoute 8080 en clair (TLS terminé par Traefik) |
+| `profile.json` | profil de release : racine `/opt/spa-mouad/current`, PHP joint par `spa-lille-preview-php:9000`, écoute 8080 en clair (TLS terminé par Traefik) |
 | `compose.yaml` | conteneurs `spa-lille-preview-php` et `spa-lille-preview-nginx`, labels Traefik, mot de passe de préversion |
 | `nginx-entry.conf` | inclut la configuration nginx de la release active (suit le lien `current`) |
 
@@ -41,5 +41,5 @@ envoi ; le profil « derrière un proxy » de l'usine n'existe pas encore
 (`decisions/limites-moteur.md`, L13).
 
 ## Retirer complètement la préversion
-`docker compose -f /srv/spa-lille/deploy/compose.yaml down` puis
-`rm -rf /srv/spa-lille` (et `/usr/local/bin/factory-deploy` si inutile ailleurs).
+`docker compose -f /opt/spa-mouad/deploy/compose.yaml down` puis
+`rm -rf /opt/spa-mouad` (et `/usr/local/bin/factory-deploy` si inutile ailleurs).
