@@ -1,0 +1,54 @@
+# Préversion du site du spa sur le VPS, derrière le Traefik existant.
+# À copier dans /srv/spa-lille/deploy/ (hors des releases) avec nginx-entry.conf
+# et un fichier .env (voir README.md). Ne remplace aucun service existant :
+# deux conteneurs dédiés, un réseau interne dédié, branchement sur traefik-public.
+#
+# Images : celles de la recette de l'usine (tests/recipe/images.ts), figées par empreinte.
+name: spa-lille-preview
+
+services:
+  php:
+    image: php:8.4-fpm-alpine@sha256:c0e41e0c856bf97b2e749f40a804031ce938d0d496c4c7d91ad416d993172826
+    container_name: spa-lille-preview-php
+    restart: unless-stopped
+    environment:
+      # Transport « capture » (préversion) : aucun e-mail réel n'est envoyé ; le
+      # formulaire répond « service indisponible ». Valeurs factices, non secrètes.
+      FACTORY_CAPTURE_SMTP_USER: preversion
+      FACTORY_CAPTURE_SMTP_PASSWORD: preversion
+    volumes:
+      - /srv/spa-lille:/srv/spa-lille:ro
+      - /srv/spa-lille/var:/srv/spa-lille/var
+      # Pool PHP-FPM de la release active (relu au redémarrage de ce conteneur).
+      - /srv/spa-lille/current/config/php-fpm/pool.conf:/usr/local/etc/php-fpm.d/zz-factory.conf:ro
+    networks: [internal]
+
+  nginx:
+    image: nginx:stable-alpine@sha256:8eb2b5540eae779603cc3db84b3986a15ecb5308b54303146eee9837c137b51a
+    container_name: spa-lille-preview-nginx
+    restart: unless-stopped
+    depends_on: [php]
+    volumes:
+      - /srv/spa-lille:/srv/spa-lille:ro
+      - ./nginx-entry.conf:/etc/nginx/conf.d/default.conf:ro
+    # Accès local seulement, pour le contrôle de santé de factory-deploy.
+    ports:
+      - "127.0.0.1:18500:8080"
+    networks: [internal, traefik-public]
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: traefik-public
+      traefik.http.routers.spa-lille-preview.rule: Host(`${PREVIEW_HOST:?PREVIEW_HOST manquant dans .env}`)
+      traefik.http.routers.spa-lille-preview.entrypoints: websecure
+      traefik.http.routers.spa-lille-preview.tls.certresolver: letsencrypt
+      traefik.http.routers.spa-lille-preview.middlewares: spa-lille-preview-auth
+      traefik.http.middlewares.spa-lille-preview-auth.basicauth.realm: Preversion
+      traefik.http.middlewares.spa-lille-preview-auth.basicauth.removeheader: "true"
+      traefik.http.middlewares.spa-lille-preview-auth.basicauth.users: ${PREVIEW_AUTH_USERS:?PREVIEW_AUTH_USERS manquant dans .env}
+      traefik.http.services.spa-lille-preview.loadbalancer.server.port: "8080"
+
+networks:
+  internal:
+    name: spa-lille-preview-internal
+  traefik-public:
+    external: true
