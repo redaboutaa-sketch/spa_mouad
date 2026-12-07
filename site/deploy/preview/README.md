@@ -43,6 +43,8 @@ l'environnement de travail), certificat Let's Encrypt, DNS.
 - Traefik : « The server validated our request », certificat Let's Encrypt obtenu
   après ajout de `tls.domains[0].main` (changement de configuration du routeur).
 - `https://spa.beaverdata.eu/` : `401` sans identifiants, `200` avec.
+- Mise à jour vers `spa-lille-preview-7ab1e84ae0c0` (faits confirmés) installée et active (précédente : `dc2022b7f392`).
+- Archive suivante préparée : `spa-lille-preview-e9a2f3933111` (piste D), `qa:release` ✓ ; installation non encore observée.
 
 Mise à jour : nouvelle archive → même commande `factory-deploy install … --activate`
 avec sa propre empreinte ; retour arrière : `FACTORY_ROOT=/opt/spa-mouad factory-deploy rollback --health http://127.0.0.1:18500/ --reload '…'`.
