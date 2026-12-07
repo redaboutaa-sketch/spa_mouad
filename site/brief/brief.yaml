@@ -130,50 +130,50 @@ facts:
   # ── Identité ────────────────────────────────────────────────────────────
   brand.name:
     value: Spa Center Lille
-    status: proposed
-    sourceRefs: ['maquette:accueil (image jointe, 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/ (consulté le 2026-12-05)']
+    status: confirmed
+    sourceRefs: ['maquette:accueil (image jointe, 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/ (consulté le 2026-12-05)', 'confirmation du propriétaire du dépôt (message du 2026-12-07 : « c’est confirmé »)']
     publication: public
   place.city:
     value: Lille
-    status: proposed
-    sourceRefs: ['maquette:accueil (image jointe, 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/reservation-hammam-sauna-jacuzzi-massage-spa-privatif-lille (consulté le 2026-12-05)']
+    status: confirmed
+    sourceRefs: ['maquette:accueil (image jointe, 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/reservation-hammam-sauna-jacuzzi-massage-spa-privatif-lille (consulté le 2026-12-05)', 'confirmation du propriétaire du dépôt (message du 2026-12-07 : « c’est confirmé »)']
     publication: public
   place.address:
     value: 9 rue du Plat, 59800 Lille
-    status: proposed
-    sourceRefs: ['ancien site https://www.spa-center-lille.fr/reservation-hammam-sauna-jacuzzi-massage-spa-privatif-lille (consulté le 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/mentions-legales (consulté le 2026-12-05)']
+    status: confirmed
+    sourceRefs: ['ancien site https://www.spa-center-lille.fr/reservation-hammam-sauna-jacuzzi-massage-spa-privatif-lille (consulté le 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/mentions-legales (consulté le 2026-12-05)', 'confirmation du propriétaire du dépôt (message du 2026-12-07 : « c’est confirmé »)']
     publication: public
   place.access:
     value: Entre la gare et le quartier République – Beaux-Arts ; accessible en bus, tram, métro ou voiture, avec un parking.
-    status: proposed
-    sourceRefs: ['ancien site https://www.spa-center-lille.fr/ (consulté le 2026-12-05)']
+    status: confirmed
+    sourceRefs: ['ancien site https://www.spa-center-lille.fr/ (consulté le 2026-12-05)', 'confirmation du propriétaire du dépôt (message du 2026-12-07 : « c’est confirmé »)']
     publication: public
   place.hours:
     value: Tous les jours, uniquement sur réservation
-    status: proposed
-    sourceRefs: ['ancien site https://www.spa-center-lille.fr/prestations-spa-privatif (consulté le 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/faq/heures-d-ouverture (consulté le 2026-12-05)']
+    status: confirmed
+    sourceRefs: ['ancien site https://www.spa-center-lille.fr/prestations-spa-privatif (consulté le 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/faq/heures-d-ouverture (consulté le 2026-12-05)', 'confirmation du propriétaire du dépôt (message du 2026-12-07 : « c’est confirmé »)']
     publication: public
     # Heure de fermeture contradictoire sur l'ancien site : « de 10 h à 2 h du
     # matin » (page Prestations) contre « de 10 h à minuit » (FAQ). Seule la partie
     # commune est reprise ; les heures sont à demander au client.
   contact.email:
     value: spacenter.lille@gmail.com
-    status: proposed
-    sourceRefs: ['ancien site https://www.spa-center-lille.fr/mentions-legales (consulté le 2026-12-05)']
+    status: confirmed
+    sourceRefs: ['ancien site https://www.spa-center-lille.fr/mentions-legales (consulté le 2026-12-05)', 'confirmation du propriétaire du dépôt (message du 2026-12-07 : « c’est confirmé »)']
     publication: public
     # Adresse PUBLIQUE de contact seulement. Le destinataire du formulaire
     # (email.recipient) reste une décision distincte (invariant 5).
   contact.phone:
     value: 09 53 71 07 29
-    status: proposed
-    sourceRefs: ['ancien site https://www.spa-center-lille.fr/ (consulté le 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/reservation-hammam-sauna-jacuzzi-massage-spa-privatif-lille (consulté le 2026-12-05)']
+    status: confirmed
+    sourceRefs: ['ancien site https://www.spa-center-lille.fr/ (consulté le 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/reservation-hammam-sauna-jacuzzi-massage-spa-privatif-lille (consulté le 2026-12-05)', 'confirmation du propriétaire du dépôt (message du 2026-12-07 : « c’est confirmé »)']
     publication: public
 
   # ── Espaces (photos + ancien site ; à confirmer) ────────────────────────
   claim.privateSpaces:
     value: Espaces privatifs
-    status: proposed
-    sourceRefs: ['maquette:accueil (bandeau « Espaces 100 % privatifs »)', 'ancien site https://www.spa-center-lille.fr/faq/quels-types-de-services-proposez-vous (consulté le 2026-12-05)']
+    status: confirmed
+    sourceRefs: ['maquette:accueil (bandeau « Espaces 100 % privatifs »)', 'ancien site https://www.spa-center-lille.fr/faq/quels-types-de-services-proposez-vous (consulté le 2026-12-05)', 'confirmation du propriétaire du dépôt (message du 2026-12-07 : « c’est confirmé »)']
     publication: public
   space.marrakech.equipment:
     value:
@@ -182,8 +182,8 @@ facts:
       sauna: Sauna à environ 90 °C (cabine à porte vitrée rouge)
       douche: Douches et toilettes
       repos: Espace détente avec lit à baldaquin et petit canapé oriental
-    status: proposed
-    sourceRefs: ['photos:Espace marrakech (WhatsApp, 2026-12-03)', 'ancien site https://www.spa-center-lille.fr/spa-privatif-espace-marrakech-lille (consulté le 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/prestations-spa-privatif/hammam-sauna-jacuzzi-privatif-lille (consulté le 2026-12-05)']
+    status: confirmed
+    sourceRefs: ['photos:Espace marrakech (WhatsApp, 2026-12-03)', 'ancien site https://www.spa-center-lille.fr/spa-privatif-espace-marrakech-lille (consulté le 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/prestations-spa-privatif/hammam-sauna-jacuzzi-privatif-lille (consulté le 2026-12-05)', 'confirmation du propriétaire du dépôt (message du 2026-12-07 : « c’est confirmé »)']
     publication: public
     # Une inscription sur la vitre du sauna évoque une cabine infrarouge ;
     # l'ancien site ne parle que d'un sauna à 90 °C : à confirmer.
@@ -196,8 +196,8 @@ facts:
       repos: Deux espaces détente, avec un canapé et un lit
       vegetal: Mur végétal
       eau: Salle d'eau (douche à deux colonnes, lavabo) et toilettes
-    status: proposed
-    sourceRefs: ['photos:Espace BAli (WhatsApp, 2026-12-03)', 'ancien site https://www.spa-center-lille.fr/spa-privatif-espace-bali-lille (consulté le 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/prestations-spa-privatif/hammam-sauna-jacuzzi-privatif-lille (consulté le 2026-12-05)']
+    status: confirmed
+    sourceRefs: ['photos:Espace BAli (WhatsApp, 2026-12-03)', 'ancien site https://www.spa-center-lille.fr/spa-privatif-espace-bali-lille (consulté le 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/prestations-spa-privatif/hammam-sauna-jacuzzi-privatif-lille (consulté le 2026-12-05)', 'confirmation du propriétaire du dépôt (message du 2026-12-07 : « c’est confirmé »)']
     publication: public
   space.marrakech.capacity:
     value: null
@@ -222,8 +222,8 @@ facts:
   # ── Offre, prix, réservation ────────────────────────────────────────────
   offer.durations:
     value: Séance de 2 h ; nuitée privative de 21 h à 11 h
-    status: proposed
-    sourceRefs: ['ancien site https://www.spa-center-lille.fr/actualites/tarifs (consulté le 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/prestations-spa-privatif (consulté le 2026-12-05)']
+    status: confirmed
+    sourceRefs: ['ancien site https://www.spa-center-lille.fr/actualites/tarifs (consulté le 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/prestations-spa-privatif (consulté le 2026-12-05)', 'confirmation du propriétaire du dépôt (message du 2026-12-07 : « c’est confirmé »)']
     publication: public
   offer.pricing:
     value:
@@ -234,8 +234,8 @@ facts:
       nuitee: 'Nuitée privative (21 h – 11 h, petit-déjeuner compris) : 250 € pour 2 personnes'
       sushi: 'Formule sushi (2 h, 2 personnes) : 145 €'
       douceurs: 'Formule mignardises sucrées : 125 €'
-    status: proposed
-    sourceRefs: ['ancien site https://www.spa-center-lille.fr/actualites/tarifs (consulté le 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/prestations-spa-privatif (consulté le 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/faq/forfaits-promotions-speciales (consulté le 2026-12-05)']
+    status: confirmed
+    sourceRefs: ['ancien site https://www.spa-center-lille.fr/actualites/tarifs (consulté le 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/prestations-spa-privatif (consulté le 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/faq/forfaits-promotions-speciales (consulté le 2026-12-05)', 'confirmation du propriétaire du dépôt (message du 2026-12-07 : « c’est confirmé »)']
     publication: public
     # Prix de l'ancien site, peut-être périmés. Le tarif « 55 € par personne »
     # (FAQ) et l'offre semaine à 90 € (page Tarifs) se recoupent mal : à
@@ -245,8 +245,8 @@ facts:
       corps: 'Soin du corps complet (1 h), massage à l’huile chauffée ou non : 75 €'
       dos: 'Soin du dos (30 min) : 55 €'
       note: Massages de bien-être, non thérapeutiques
-    status: proposed
-    sourceRefs: ['ancien site https://www.spa-center-lille.fr/prestations-spa-privatif/soins-relaxants-spa-privatif-lille (consulté le 2026-12-05)']
+    status: confirmed
+    sourceRefs: ['ancien site https://www.spa-center-lille.fr/prestations-spa-privatif/soins-relaxants-spa-privatif-lille (consulté le 2026-12-05)', 'confirmation du propriétaire du dépôt (message du 2026-12-07 : « c’est confirmé »)']
     publication: public
     # L'ancien site annonce « 3 types de soins » mais n'en décrit que deux.
   offer.lastMinute:
@@ -269,23 +269,23 @@ facts:
     publication: public
   booking.conditions:
     value: 'Uniquement sur réservation, de préférence 48 h à l’avance, par téléphone ou par demande écrite. Nuitée : caution et copie d’une pièce d’identité demandées.'
-    status: proposed
-    sourceRefs: ['ancien site https://www.spa-center-lille.fr/faq/prendre-rendez-vous (consulté le 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/prestations-spa-privatif (consulté le 2026-12-05)']
+    status: confirmed
+    sourceRefs: ['ancien site https://www.spa-center-lille.fr/faq/prendre-rendez-vous (consulté le 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/prestations-spa-privatif (consulté le 2026-12-05)', 'confirmation du propriétaire du dépôt (message du 2026-12-07 : « c’est confirmé »)']
     publication: public
   booking.cancellation:
     value: 'Annulation possible, mais l’acompte versé n’est pas remboursable ; en cas d’annulation de dernière minute ou d’absence, la somme due est débitée.'
-    status: proposed
-    sourceRefs: ['ancien site https://www.spa-center-lille.fr/faq/comment-annuler-ou-modifier-mon-rendez-vous (consulté le 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/prestations-spa-privatif (consulté le 2026-12-05)']
+    status: confirmed
+    sourceRefs: ['ancien site https://www.spa-center-lille.fr/faq/comment-annuler-ou-modifier-mon-rendez-vous (consulté le 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/prestations-spa-privatif (consulté le 2026-12-05)', 'confirmation du propriétaire du dépôt (message du 2026-12-07 : « c’est confirmé »)']
     publication: public
   payment.methods:
     value: Espèces ou carte bancaire, sur place
-    status: proposed
-    sourceRefs: ['ancien site https://www.spa-center-lille.fr/faq/methodes-paiement (consulté le 2026-12-05)']
+    status: confirmed
+    sourceRefs: ['ancien site https://www.spa-center-lille.fr/faq/methodes-paiement (consulté le 2026-12-05)', 'confirmation du propriétaire du dépôt (message du 2026-12-07 : « c’est confirmé »)']
     publication: public
   giftcards.offer:
     value: Cartes cadeaux en vente sur place ou par téléphone
-    status: proposed
-    sourceRefs: ['maquette:accueil (menu et bandeau « Cartes cadeaux disponibles »)', 'ancien site https://www.spa-center-lille.fr/faq/acheter-bon-cadeau (consulté le 2026-12-05)']
+    status: confirmed
+    sourceRefs: ['maquette:accueil (menu et bandeau « Cartes cadeaux disponibles »)', 'ancien site https://www.spa-center-lille.fr/faq/acheter-bon-cadeau (consulté le 2026-12-05)', 'confirmation du propriétaire du dépôt (message du 2026-12-07 : « c’est confirmé »)']
     publication: public
   giftcards.url:
     value: null
@@ -294,48 +294,48 @@ facts:
     publication: public
   visit.rules:
     value: 'Douche obligatoire avant le jacuzzi ; crèmes, huiles et maquillage interdits dans le jacuzzi ; cheveux longs attachés de préférence ; spa déconseillé aux bébés.'
-    status: proposed
-    sourceRefs: ['ancien site https://www.spa-center-lille.fr/faq/recommandations-avant-utilisation-jacuzzi (consulté le 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/faq/cheveux-longs (consulté le 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/faq/age-pour-acceder-au-spa (consulté le 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/regles-sanitaires-spa-privatif-lille (consulté le 2026-12-05)']
+    status: confirmed
+    sourceRefs: ['ancien site https://www.spa-center-lille.fr/faq/recommandations-avant-utilisation-jacuzzi (consulté le 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/faq/cheveux-longs (consulté le 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/faq/age-pour-acceder-au-spa (consulté le 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/regles-sanitaires-spa-privatif-lille (consulté le 2026-12-05)', 'confirmation du propriétaire du dépôt (message du 2026-12-07 : « c’est confirmé »)']
     publication: public
   visit.provided:
     value: 'Serviettes, gel douche et shampoing, sèche-cheveux, cotons-tiges et lingettes démaquillantes ; vestiaires avec miroirs ; panier de fruits et collation offerts.'
-    status: proposed
-    sourceRefs: ['ancien site https://www.spa-center-lille.fr/prestations-spa-privatif (consulté le 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/actualites/tarifs (consulté le 2026-12-05)']
+    status: confirmed
+    sourceRefs: ['ancien site https://www.spa-center-lille.fr/prestations-spa-privatif (consulté le 2026-12-05)', 'ancien site https://www.spa-center-lille.fr/actualites/tarifs (consulté le 2026-12-05)', 'confirmation du propriétaire du dépôt (message du 2026-12-07 : « c’est confirmé »)']
     publication: public
 
   # ── Données personnelles ────────────────────────────────────────────────
   privacy.contactRetention:
     value: 3 ans à compter du dernier contact
-    status: proposed
-    sourceRefs: ['ancien site https://www.spa-center-lille.fr/charte-d-utilisation-des-donnees (consulté le 2026-12-05)']
+    status: confirmed
+    sourceRefs: ['ancien site https://www.spa-center-lille.fr/charte-d-utilisation-des-donnees (consulté le 2026-12-05)', 'confirmation du propriétaire du dépôt (message du 2026-12-07 : « c’est confirmé »)']
     publication: public
     # Durée de l'ancien site : à reconfirmer pour le nouveau formulaire.
   privacy.controller:
     value: SPA CENTER LILLE
-    status: proposed
-    sourceRefs: ['ancien site https://www.spa-center-lille.fr/charte-d-utilisation-des-donnees (consulté le 2026-12-05)']
+    status: confirmed
+    sourceRefs: ['ancien site https://www.spa-center-lille.fr/charte-d-utilisation-des-donnees (consulté le 2026-12-05)', 'confirmation du propriétaire du dépôt (message du 2026-12-07 : « c’est confirmé »)']
     publication: public
 
   # ── Mentions légales ────────────────────────────────────────────────────
   legal.name:
     value: SPA CENTER LILLE
-    status: proposed
-    sourceRefs: ['ancien site https://www.spa-center-lille.fr/mentions-legales (consulté le 2026-12-05)']
+    status: confirmed
+    sourceRefs: ['ancien site https://www.spa-center-lille.fr/mentions-legales (consulté le 2026-12-05)', 'confirmation du propriétaire du dépôt (message du 2026-12-07 : « c’est confirmé »)']
     publication: public
   legal.form:
     value: SASU au capital de 1 000 €
-    status: proposed
-    sourceRefs: ['ancien site https://www.spa-center-lille.fr/mentions-legales (consulté le 2026-12-05)']
+    status: confirmed
+    sourceRefs: ['ancien site https://www.spa-center-lille.fr/mentions-legales (consulté le 2026-12-05)', 'confirmation du propriétaire du dépôt (message du 2026-12-07 : « c’est confirmé »)']
     publication: public
   legal.address:
     value: 9 rue du Plat, 59800 Lille
-    status: proposed
-    sourceRefs: ['ancien site https://www.spa-center-lille.fr/mentions-legales (consulté le 2026-12-05)']
+    status: confirmed
+    sourceRefs: ['ancien site https://www.spa-center-lille.fr/mentions-legales (consulté le 2026-12-05)', 'confirmation du propriétaire du dépôt (message du 2026-12-07 : « c’est confirmé »)']
     publication: public
   legal.publisher:
     value: Kaoutare Chmaati, présidente
-    status: proposed
-    sourceRefs: ['ancien site https://www.spa-center-lille.fr/mentions-legales (consulté le 2026-12-05)']
+    status: confirmed
+    sourceRefs: ['ancien site https://www.spa-center-lille.fr/mentions-legales (consulté le 2026-12-05)', 'confirmation du propriétaire du dépôt (message du 2026-12-07 : « c’est confirmé »)']
     publication: public
   legal.hostingProvider:
     value: null
@@ -346,8 +346,8 @@ facts:
     # du serveur qui sera retenu (profil vps-nginx) : à décider.
   legal.registration:
     value: RCS Lille Métropole 847 534 781
-    status: proposed
-    sourceRefs: ['ancien site https://www.spa-center-lille.fr/mentions-legales (consulté le 2026-12-05)']
+    status: confirmed
+    sourceRefs: ['ancien site https://www.spa-center-lille.fr/mentions-legales (consulté le 2026-12-05)', 'confirmation du propriétaire du dépôt (message du 2026-12-07 : « c’est confirmé »)']
     publication: public
   legal.vatId:
     value: null

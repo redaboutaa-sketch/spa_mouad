@@ -7,4 +7,4 @@ côté de l'archive ne prouve pas son authenticité (`docs/deploiement.md`).
 
 | Archive | Cible | Racine serveur |
 |---|---|---|
-| `spa-lille-preview-dc2022b7f392.tar.gz` | préversion `https://spa.beaverdata.eu` | `/opt/spa-mouad` |
+| `spa-lille-preview-7ab1e84ae0c0.tar.gz` | préversion `https://spa.beaverdata.eu` | `/opt/spa-mouad` |

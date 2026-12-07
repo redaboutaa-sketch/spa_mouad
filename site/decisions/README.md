@@ -14,7 +14,7 @@ propositions : `2026-12-05-traduction-maquette.md`.
 | — | « Last Moment » : (a) lien vers l'outil de réservation, (b) bloc éditorial daté mis à jour à la main, (c) retiré | Propriétaire | Contenu | **En attente** — retiré en attendant |
 | — | URL de l'outil de réservation (et de l'espace client, de la vente de cartes cadeaux) | Propriétaire | Faits | **En attente** — liens vers la demande en attendant |
 | 2026-12-05 | Déployer une **préversion** sur le VPS du propriétaire, commandes lancées par lui (`deploy/preview/`) ; `https://spa.beaverdata.eu` sous `/opt/spa-mouad`, protégée par mot de passe | Propriétaire du dépôt (messages des 2026-12-05 et 2026-12-07) | Publication | **En ligne** (401 / 200 observés le 2026-12-07) |
-| — | Confirmation des faits (`questions-client.md`) — ceux repris de l'ancien site (indiqué par le propriétaire du dépôt le 2026-12-05) restent `proposed` | Propriétaire | Faits | **En attente** |
+| 2026-12-07 | Les 26 faits `proposed` du brief sont **confirmés** tels qu'écrits (« c'est confirmé ») ; les faits `unknown` restent inconnus | Propriétaire du dépôt (message du 2026-12-07) | Faits | **Décidé** — statut `confirmed`, source ajoutée à chaque fait |
 | — | Boîte qui reçoit les demandes (`email.recipient`) et transport SMTP : l'adresse publique de l'ancien site n'en décide pas (invariant 5) | Propriétaire | Faits | **En attente** — capture locale |
 
 Documents :
