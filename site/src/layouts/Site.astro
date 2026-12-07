@@ -10,7 +10,7 @@ import config from 'virtual:factory/config';
 import '../styles/site.css';
 import Icon from '../components/Icon.astro';
 import Fact from '../components/Fact.astro';
-import { brandName, bookingHref, chrome, routes, spaces } from '../content/site.ts';
+import { brandName, bookingHref, chrome, routes, spaces, telHref } from '../content/site.ts';
 
 interface Props {
   title: string;
@@ -23,6 +23,7 @@ const { title, description, path, current, noindex = false } = Astro.props;
 const brand = brandName(config);
 const abs = (p: string) => new URL(p, config.origin).href;
 const fullTitle = current === 'home' ? `${brand} — ${title}` : `${title} — ${brand}`;
+const bannerPhone = typeof config.facts['contact.phone']?.value === 'string' ? config.facts['contact.phone'].value : null;
 const inSpaces = current === 'marrakech' || current === 'bali';
 ---
 
@@ -48,7 +49,7 @@ const inSpaces = current === 'marrakech' || current === 'bali';
   </head>
   <body>
     <a class="visually-hidden skip" href="#contenu">{chrome.skip}</a>
-    {config.target === 'preview' && <p class="preview-banner">{chrome.preview}</p>}
+    {config.target === 'preview' && <p class="preview-banner">{chrome.preview}{bannerPhone && <> <a href={telHref(bannerPhone)}>{bannerPhone}</a></>}</p>}
     <header class="site-header">
       <div class="header-inner">
         <a class="logotype" href={routes.home} aria-label={`${brand} — accueil`} aria-current={current === 'home' ? 'page' : undefined}>

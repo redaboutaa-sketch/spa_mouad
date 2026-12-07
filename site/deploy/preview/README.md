@@ -17,7 +17,7 @@ site tourne dans deux conteneurs dédiés (images de la recette de l'usine, PHP
 | Fichier | Rôle |
 |---|---|
 | `profile.json` | profil de release : racine `/opt/spa-mouad/current`, PHP joint par `spa-lille-preview-php:9000`, écoute 8080 en clair (TLS terminé par Traefik) |
-| `compose.yaml` | conteneurs `spa-lille-preview-php` et `spa-lille-preview-nginx`, labels Traefik, mot de passe de préversion |
+| `compose.yaml` | conteneurs `spa-lille-preview-php` et `spa-lille-preview-nginx`, labels Traefik (mot de passe retiré le 2026-12-07, lignes commentées) |
 | `nginx-entry.conf` | inclut la configuration nginx de la release active (suit le lien `current`) |
 
 Construction (poste ou CI) :
@@ -48,7 +48,9 @@ l'environnement de travail), certificat Let's Encrypt, DNS.
 - Mise à jour vers `spa-lille-preview-fad97709c192` (photos approuvées le 2026-12-07) installée et active, conteneurs sains, `nginx -t` réussi (précédente : `e9a2f3933111`).
 - `spa-lille-preview-365ea08beb07` (arches du héros resserrées) a été installée et activée (sortie non transmise ; constatée comme « précédente » à l'installation suivante).
 - Mise à jour vers `spa-lille-preview-85dd18ab225d` (bande « Aperçu des deux espaces ») installée et active, conteneurs sains, `nginx -t` réussi (précédente : `365ea08beb07`).
-- Archive suivante préparée : `spa-lille-preview-86c3664c7774` (palette Riviera), `qa:release` ✓ ; installation non encore observée.
+- `spa-lille-preview-86c3664c7774` (palette Riviera) installée et activée (déploiement annoncé par le propriétaire, sortie non transmise).
+- **Mot de passe retiré** à la demande du propriétaire (2026-12-07 : « Il faut accéder sans user ») : labels `basicauth` commentés dans `compose.yaml`. Les pages restent en `X-Robots-Tag: noindex, nofollow`. Le formulaire n'envoie rien (transport de capture) : le bandeau le dit et donne le téléphone.
+- Archive suivante préparée : `spa-lille-preview-dc340f5fcf58` (bandeau d'accès libre), `qa:release` ✓ ; installation non encore observée.
 
 Mise à jour : nouvelle archive → même commande `factory-deploy install … --activate`
 avec sa propre empreinte ; retour arrière : `FACTORY_ROOT=/opt/spa-mouad factory-deploy rollback --health http://127.0.0.1:18500/ --reload '…'`.

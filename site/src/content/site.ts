@@ -97,7 +97,7 @@ export const equipmentIcon: Record<string, IconName> = {
 export const chrome = {
   skip: 'Aller au contenu',
   nav: { spaces: 'Nos univers', infos: 'Infos pratiques', giftcards: 'Cartes cadeaux', book: 'Réserver', main: 'Navigation principale' },
-  preview: 'Préversion de travail, non publiée.',
+  preview: 'Site en préversion : le formulaire n’envoie pas encore les demandes. Pour réserver, appelez le spa.',
   provisional: 'à confirmer',
   missing: 'information à venir',
   footer: {
