@@ -41,6 +41,9 @@ services:
       traefik.http.routers.spa-lille-preview.rule: Host(`${PREVIEW_HOST:?PREVIEW_HOST manquant dans .env}`)
       traefik.http.routers.spa-lille-preview.entrypoints: websecure
       traefik.http.routers.spa-lille-preview.tls.certresolver: letsencrypt
+      # Domaine du certificat explicite. Changer la configuration du routeur fait
+      # aussi redemander le certificat par Traefik après un échec (DNS absent).
+      traefik.http.routers.spa-lille-preview.tls.domains[0].main: ${PREVIEW_HOST}
       traefik.http.routers.spa-lille-preview.middlewares: spa-lille-preview-auth
       traefik.http.middlewares.spa-lille-preview-auth.basicauth.realm: Preversion
       traefik.http.middlewares.spa-lille-preview-auth.basicauth.removeheader: "true"
