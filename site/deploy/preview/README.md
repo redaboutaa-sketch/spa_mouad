@@ -50,7 +50,7 @@ l'environnement de travail), certificat Let's Encrypt, DNS.
 - Mise à jour vers `spa-lille-preview-85dd18ab225d` (bande « Aperçu des deux espaces ») installée et active, conteneurs sains, `nginx -t` réussi (précédente : `365ea08beb07`).
 - `spa-lille-preview-86c3664c7774` (palette Riviera) installée et activée (déploiement annoncé par le propriétaire, sortie non transmise).
 - **Mot de passe retiré** à la demande du propriétaire (2026-12-07 : « Il faut accéder sans user ») : labels `basicauth` commentés dans `compose.yaml`. Les pages restent en `X-Robots-Tag: noindex, nofollow`. Le formulaire n'envoie rien (transport de capture) : le bandeau le dit et donne le téléphone.
-- Archive suivante préparée : `spa-lille-preview-dc340f5fcf58` (bandeau d'accès libre), `qa:release` ✓ ; installation non encore observée.
+- Mise à jour vers `spa-lille-preview-dc340f5fcf58` (bandeau d'accès libre) installée et active, conteneurs sains, `nginx -t` réussi (précédente : `86c3664c7774`) ; nouveau `compose.yaml` copié ; `https://spa.beaverdata.eu/` répond **200 sans identifiants**.
 
 Mise à jour : nouvelle archive → même commande `factory-deploy install … --activate`
 avec sa propre empreinte ; retour arrière : `FACTORY_ROOT=/opt/spa-mouad factory-deploy rollback --health http://127.0.0.1:18500/ --reload '…'`.
