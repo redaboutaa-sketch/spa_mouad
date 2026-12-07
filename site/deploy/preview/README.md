@@ -46,7 +46,7 @@ l'environnement de travail), certificat Let's Encrypt, DNS.
 - Mise à jour vers `spa-lille-preview-7ab1e84ae0c0` (faits confirmés) installée et active (précédente : `dc2022b7f392`).
 - Mise à jour vers `spa-lille-preview-e9a2f3933111` (piste D) installée et active, conteneurs sains, `nginx -t` réussi (précédente : `7ab1e84ae0c0`).
 - Mise à jour vers `spa-lille-preview-fad97709c192` (photos approuvées le 2026-12-07) installée et active, conteneurs sains, `nginx -t` réussi (précédente : `e9a2f3933111`).
-- Archive suivante préparée : `spa-lille-preview-365ea08beb07` (arches du héros resserrées), `qa:release` ✓ ; installation non encore observée.
+- Archive suivante préparée : `spa-lille-preview-85dd18ab225d` (arches du héros resserrées + bande « Aperçu des deux espaces »), `qa:release` ✓ ; installation non encore observée. Remplace `365ea08beb07`, dont l'installation n'a pas été observée.
 
 Mise à jour : nouvelle archive → même commande `factory-deploy install … --activate`
 avec sa propre empreinte ; retour arrière : `FACTORY_ROOT=/opt/spa-mouad factory-deploy rollback --health http://127.0.0.1:18500/ --reload '…'`.

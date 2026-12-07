@@ -614,6 +614,187 @@ img.arch,
   font-variant-numeric: tabular-nums;
 }
 
+/* ── Accueil : bande d'ambiance (photos approuvées en fondu) ─────────── */
+.ambiance {
+  width: var(--page);
+  margin-inline: auto;
+  padding-block: var(--space-5) var(--space-8);
+}
+
+.ambiance-head {
+  max-inline-size: 64rem;
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.ambiance-head h2 {
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+}
+
+.ambiance-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.ambiance-toggle[hidden] {
+  display: none;
+}
+
+.ambiance-toggle:hover {
+  border-color: var(--gold);
+}
+
+/* Pause : deux barres ; lecture : triangle. */
+.ambiance-toggle-icon {
+  inline-size: 0.7em;
+  block-size: 0.8em;
+  border-inline: 0.22em solid var(--gold);
+}
+
+.ambiance-toggle[aria-pressed='true'] .ambiance-toggle-icon {
+  border: 0;
+  background: var(--gold);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.ambiance-pair {
+  max-inline-size: 64rem;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+}
+
+.ambiance-frames {
+  position: relative;
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  block-size: clamp(16rem, 58svh, 36rem);
+  overflow: hidden;
+  border-radius: var(--arch);
+  background: var(--paper-3);
+  isolation: isolate;
+}
+
+.ambiance-frames.ambiance-marrakech { --accent: var(--rose); }
+.ambiance-frames.ambiance-bali { --accent: var(--jade); }
+
+.ambiance-frame {
+  grid-area: 1 / 1;
+  position: relative;
+  min-height: 0;
+  opacity: 0;
+}
+
+.ambiance-frame:first-child {
+  opacity: 1;
+}
+
+.ambiance-frame .ambiance-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ambiance-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-8) clamp(0.75rem, 3vw, 2rem) clamp(0.75rem, 2.5vw, 1.75rem);
+  background: linear-gradient(to top, rgb(13 22 19 / 0.92), rgb(13 22 19 / 0.6) 55%, transparent);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.ambiance-space {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 0.9rem + 1.5vw, 2rem);
+  line-height: 1.1;
+  color: var(--accent, var(--gold));
+}
+
+/* Petits écrans : le nom de l'espace suffit (le texte alternatif de la
+   photo la décrit déjà). */
+@media (max-width: 39.99em) {
+  .ambiance-label {
+    display: none;
+  }
+}
+
+/* Animation : 3 vues × 6 s par colonne ; chaque vue entre en fondu au-dessus
+   de la précédente, puis s'efface. Délais négatifs : aucune vue vide au
+   départ ; la colonne Bali est décalée de 3 s pour alterner les fondus. */
+@media (prefers-reduced-motion: no-preference) {
+  .ambiance.is-animated .ambiance-frame {
+    animation: ambiance-fade 18s linear infinite;
+  }
+
+  .ambiance.is-animated .ambiance-photo {
+    animation: ambiance-zoom 18s linear infinite;
+    will-change: transform;
+  }
+
+  .ambiance.is-animated .ambiance-frame:nth-child(even) .ambiance-photo {
+    transform-origin: 65% 40%;
+  }
+
+  .ambiance.is-animated .ambiance-frame:nth-child(odd) .ambiance-photo {
+    transform-origin: 35% 60%;
+  }
+
+  .ambiance.is-animated .ambiance-marrakech .ambiance-frame:nth-child(2),
+  .ambiance.is-animated .ambiance-marrakech .ambiance-frame:nth-child(2) .ambiance-photo { animation-delay: -12s; }
+  .ambiance.is-animated .ambiance-marrakech .ambiance-frame:nth-child(3),
+  .ambiance.is-animated .ambiance-marrakech .ambiance-frame:nth-child(3) .ambiance-photo { animation-delay: -6s; }
+  .ambiance.is-animated .ambiance-bali .ambiance-frame:nth-child(1),
+  .ambiance.is-animated .ambiance-bali .ambiance-frame:nth-child(1) .ambiance-photo { animation-delay: -3s; }
+  .ambiance.is-animated .ambiance-bali .ambiance-frame:nth-child(2),
+  .ambiance.is-animated .ambiance-bali .ambiance-frame:nth-child(2) .ambiance-photo { animation-delay: -15s; }
+  .ambiance.is-animated .ambiance-bali .ambiance-frame:nth-child(3),
+  .ambiance.is-animated .ambiance-bali .ambiance-frame:nth-child(3) .ambiance-photo { animation-delay: -9s; }
+
+  .ambiance.is-paused .ambiance-frame,
+  .ambiance.is-paused .ambiance-photo {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes ambiance-fade {
+  0%, 33.333% { opacity: 1; }
+  40%, 93.333% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes ambiance-zoom {
+  0% { transform: scale(1.02); }
+  40% { transform: scale(1.1); }
+  43%, 93.333% { transform: scale(1); }
+  100% { transform: scale(1.02); }
+}
+
 /* ── Accueil : les deux espaces ──────────────────────────────────────── */
 .space-band {
   --accent: var(--gold);

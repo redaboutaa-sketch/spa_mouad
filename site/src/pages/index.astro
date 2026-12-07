@@ -5,6 +5,7 @@ import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
 import Fact from '../components/Fact.astro';
 import QuickRequest from '../components/QuickRequest.astro';
+import Ambiance from '../components/Ambiance.astro';
 import { bookingHref, equipment, equipmentIcon, routes, spaces, telHref } from '../content/site.ts';
 
 const list = Object.values(spaces);
@@ -36,6 +37,8 @@ const gift = config.facts['giftcards.offer'];
     <QuickRequest id="hero" />
     <p class="quick-note">{seance && <><span class="quick-price">{seance}</span> · </>}Une demande, pas une réservation ferme : le spa vous répond pour confirmer le créneau.</p>
   </section>
+
+  <Ambiance />
 
   {list.map((s) => (
     <section class:list={['space-band', `space-${s.id}`]} id={s.id} aria-labelledby={`${s.id}-title`}>

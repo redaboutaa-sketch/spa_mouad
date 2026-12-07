@@ -1,0 +1,67 @@
+---
+/**
+ * Bande d'ambiance sous le héros : les photos APPROUVÉES des deux espaces en
+ * fondu enchaîné, avec un lent zoom. Aucune image générée ni retouchée : seul
+ * l'affichage bouge (opacité, échelle).
+ *  - sans JavaScript ou en mouvement réduit : première photo, immobile ;
+ *  - avec JavaScript : l'animation tourne seulement quand la bande est à
+ *    l'écran, et un bouton permet de la mettre en pause (WCAG 2.2.2).
+ */
+import Photo from './Photo.astro';
+import { spaces, type PhotoRef } from '../content/site.ts';
+
+// Trois photos approuvées par espace (hors photo principale, déjà dans le héros).
+const pick = (list: PhotoRef[], ids: string[]) => ids.map((id) => list.find((p) => p.id === id)).filter((p): p is PhotoRef => Boolean(p));
+const columns = [
+  { space: spaces.marrakech, photos: pick(spaces.marrakech.photos, ['marrakech-couloir', 'marrakech-salle-sauna', 'marrakech-hammam']) },
+  { space: spaces.bali, photos: pick(spaces.bali.photos, ['bali-lit-massage', 'bali-hammam', 'bali-douche']) },
+];
+---
+<section class="ambiance" aria-labelledby="ambiance-title" data-ambiance>
+  <div class="ambiance-head">
+    <h2 id="ambiance-title">Aperçu des deux espaces</h2>
+    <button type="button" class="ambiance-toggle" data-ambiance-toggle aria-pressed="false" hidden>
+      <span class="ambiance-toggle-icon" aria-hidden="true"></span><span data-ambiance-label>Mettre en pause</span>
+    </button>
+  </div>
+  <div class="ambiance-pair">
+    {columns.map(({ space, photos }) => (
+      <ul class:list={['ambiance-frames', `ambiance-${space.id}`]} aria-label={`Espace ${space.name}`}>
+        {photos.map((photo) => (
+          <li class="ambiance-frame">
+            <Photo photo={photo} sizes="(min-width: 80rem) 40rem, 50vw" widths={[360, 540, 720, 1086]} class="ambiance-photo" />
+            <p class="ambiance-caption"><span class="ambiance-space">{space.name}</span><span class="ambiance-label">{photo.label}</span></p>
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</section>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-ambiance]')) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const toggle = root.querySelector<HTMLButtonElement>('[data-ambiance-toggle]');
+    const label = root.querySelector<HTMLElement>('[data-ambiance-label]');
+    let userPaused = false;
+    let visible = false;
+    const apply = () => {
+      const on = !reduce.matches;
+      root.classList.toggle('is-animated', on);
+      if (toggle) toggle.hidden = !on;
+      root.classList.toggle('is-paused', userPaused || !visible);
+    };
+    toggle?.addEventListener('click', () => {
+      userPaused = !userPaused;
+      toggle.setAttribute('aria-pressed', String(userPaused));
+      if (label) label.textContent = userPaused ? 'Reprendre' : 'Mettre en pause';
+      apply();
+    });
+    reduce.addEventListener('change', apply);
+    new IntersectionObserver((entries) => {
+      for (const e of entries) visible = e.isIntersecting;
+      apply();
+    }).observe(root);
+    apply();
+  }
+</script>
