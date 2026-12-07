@@ -7,6 +7,7 @@ propositions : `2026-12-05-traduction-maquette.md`.
 
 | Date | Décision | Par | Porte | État |
 |---|---|---|---|---|
+| 2026-12-07 | Palette claire **Riviera** retenue (bleu ciel, cobalt, jaune soleil) à la place des couleurs sombres de D ; structure de D conservée ; n'approuve pas le rendu | Propriétaire du dépôt (message du 2026-12-07 : « Riviera ») | G2 — direction | **Décidé** |
 | 2026-12-07 | Refonte : piste **D — Nuit de hammam** retenue (`design.selectedDirection`), remplace A ; n'approuve pas le rendu | Propriétaire du dépôt (message du 2026-12-07) | G2 — direction | **Décidé** |
 | 2026-12-05 | Piste **A — Carnet de voyage** retenue (remplacée le 2026-12-07) (`design.selectedDirection`) ; ce choix n'approuve pas le rendu | Propriétaire du dépôt (message du 2026-12-05) | G2 — direction | **Décidé** |
 | — | Approbation du rendu final (`design.renderApproval`) après revue des captures | Propriétaire | G2 — rendu | **En attente** |

@@ -48,6 +48,7 @@ l'environnement de travail), certificat Let's Encrypt, DNS.
 - Mise à jour vers `spa-lille-preview-fad97709c192` (photos approuvées le 2026-12-07) installée et active, conteneurs sains, `nginx -t` réussi (précédente : `e9a2f3933111`).
 - `spa-lille-preview-365ea08beb07` (arches du héros resserrées) a été installée et activée (sortie non transmise ; constatée comme « précédente » à l'installation suivante).
 - Mise à jour vers `spa-lille-preview-85dd18ab225d` (bande « Aperçu des deux espaces ») installée et active, conteneurs sains, `nginx -t` réussi (précédente : `365ea08beb07`).
+- Archive suivante préparée : `spa-lille-preview-86c3664c7774` (palette Riviera), `qa:release` ✓ ; installation non encore observée.
 
 Mise à jour : nouvelle archive → même commande `factory-deploy install … --activate`
 avec sa propre empreinte ; retour arrière : `FACTORY_ROOT=/opt/spa-mouad factory-deploy rollback --health http://127.0.0.1:18500/ --reload '…'`.

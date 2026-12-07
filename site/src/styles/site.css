@@ -1,44 +1,44 @@
 /*
- * Site du spa — piste D « Nuit de hammam » (choisie par le propriétaire le 2026-12-07).
- * Pénombre vert-noir du hammam, laiton pour l'action, arches en tête des photos ;
- * Marrakech en rose d'enduit, Bali en jade du mur végétal (teintes relevées sur
- * les photos du client). Gloock (titres) + Hanken Grotesk (texte).
+ * Site du spa — structure de la piste D (arches en tête des photos), palette
+ * claire « Riviera » (choisie par le propriétaire le 2026-12-07) : bleu ciel,
+ * en-tête cobalt, boutons jaune soleil ; Marrakech en orange brûlé, Bali en
+ * émeraude. Gloock (titres) + Hanken Grotesk (texte).
  * Réglages : variété 6 · densité 4 · mouvement 4 (design.motion: subtle).
  */
 
 :root {
-  --paper: #0d1613;
-  --paper-2: #13201b;
-  --paper-3: #1a2a24;
-  --card: #15231e;
-  --ink: #ede9df;
-  --ink-2: #b3bdb6;
-  --cocoa: #0a1210;
-  --cocoa-2: #13201b;
-  --on-dark: #ede9df;
-  --on-dark-2: #b3bdb6;
-  --gold: #e3b25e;
-  --ochre: #e3b25e;
-  --ochre-hover: #f0c57a;
-  --brass-ink: #1b1408;
-  --terracotta: #ec8e72;
-  --rose: #ec8e72;
-  --rose-bg: #2b1713;
-  --jade: #86c9a8;
-  --jade-bg: #0f2a20;
+  --paper: #f5f9ff;
+  --paper-2: #e6f0fd;
+  --paper-3: #d6e6fb;
+  --card: #ffffff;
+  --ink: #14213d;
+  --ink-2: #445472;
+  --cocoa: #1d3c78;
+  --cocoa-2: #2a4f94;
+  --on-dark: #f5f9ff;
+  --on-dark-2: #c7d5f0;
+  --gold: #ffd23f;
+  --ochre: #ffd23f;
+  --ochre-hover: #ffdf6e;
+  --brass-ink: #14213d;
+  --terracotta: #b4441f;
+  --rose: #b4441f;
+  --rose-bg: #fde9df;
+  --jade: #0f7253;
+  --jade-bg: #def3ea;
   --accent: var(--gold);
-  --line: rgb(236 230 214 / 0.16);
-  --line-strong: #56655e;
-  --focus: #e3b25e;
-  --error: #ff9d8a;
-  --error-bg: #2b1512;
+  --line: rgb(20 33 61 / 0.13);
+  --line-strong: #6f82a8;
+  --focus: #1d3c78;
+  --error: #b42318;
+  --error-bg: #fdecea;
   /* Rôles : texte de lien, icônes (non textuelles, ≥ 3:1), petits intitulés
      colorés (texte, ≥ 4,5:1), texte d'aide des champs. */
-  --link: var(--ochre);
-  --link-hover: var(--ochre-hover);
-  --icon: var(--gold);
-  --icon-text: var(--gold);
-  --placeholder: #8f9a93;
+  --link: #1d4ed8;
+  --link-hover: #1e3a8a;
+  --icon: #d9661c;
+  --icon-text: #b4510f;
+  --placeholder: #66748f;
   /* Légendes posées sur les photos (dégradé sombre fixe). */
   --on-photo: #f6f3ee;
 
@@ -58,13 +58,13 @@
   --radius-pill: 999px;
   /* Arche : demi-cercle en tête (rayons ramenés à la demi-largeur par le navigateur). */
   --arch: 999px 999px 0.5rem 0.5rem;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px -10px rgb(0 0 0 / 0.55);
-  --shadow-raised: 0 2px 4px rgb(0 0 0 / 0.35), 0 20px 44px -14px rgb(0 0 0 / 0.7);
+  --shadow: 0 1px 2px rgb(20 30 40 / 0.08), 0 10px 28px -12px rgb(20 30 40 / 0.22);
+  --shadow-raised: 0 2px 4px rgb(20 30 40 / 0.1), 0 20px 44px -16px rgb(20 30 40 / 0.3);
   --page: min(100% - 2.5rem, 80rem);
   --z-header: 10;
   --z-menu: 20;
 
-  color-scheme: dark;
+  color-scheme: light;
   accent-color: var(--gold);
 }
 
@@ -742,7 +742,7 @@ img.arch,
   font-family: var(--font-display);
   font-size: clamp(1.25rem, 0.9rem + 1.5vw, 2rem);
   line-height: 1.1;
-  color: var(--accent, var(--gold));
+  color: var(--on-photo);
 }
 
 /* Petits écrans : le nom de l'espace suffit (le texte alternatif de la
@@ -1324,11 +1324,15 @@ img.arch,
 }
 
 .side-block p {
+  color: var(--ink-2);
+}
+
+/* Lignes à icône (téléphone, e-mail) : icône alignée sur le texte. */
+.side-block p:has(> .icon, > a > .icon) {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: var(--space-2);
-  color: var(--ink-2);
 }
 
 .side-block .icon {

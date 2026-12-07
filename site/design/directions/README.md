@@ -88,5 +88,6 @@ rendues dans une copie locale du site (rien de publié).
 | **Riviera** | bleu ciel `#f5f9ff` | cobalt | jaune soleil | orange brûlé | émeraude |
 
 Contrastes calculés pour chacune (texte ≥ 4,5:1, icônes et bordures de champ
-≥ 3:1) : tous conformes. **Aucune n'est retenue** tant que le propriétaire n'a
-pas choisi.
+≥ 3:1) : tous conformes.
+
+**Choix du propriétaire (2026-12-07) : Riviera**, reportée dans `src/styles/site.css`.
