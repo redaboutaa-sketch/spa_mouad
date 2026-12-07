@@ -64,4 +64,27 @@ export const fonts = [
       ],
     },
   },
+  // Pistes D et E (refonte du 2026-12-07) : fichiers copiés depuis @fontsource 5.3.1
+  // (npm pack ; empreintes dans decisions/2026-12-05-polices.md), licences à côté.
+  {
+    provider: fontProviders.local(),
+    name: 'Gloock',
+    cssVariable: '--font-gloock',
+    fallbacks: ['Georgia', 'serif'],
+    options: { variants: [{ src: [local('gloock-latin-400-normal.woff2')], weight: 400, style: 'normal', unicodeRange: [...LATIN] }] },
+  },
+  {
+    provider: fontProviders.local(),
+    name: 'Hanken Grotesk',
+    cssVariable: '--font-hanken',
+    fallbacks: ['Arial', 'sans-serif'],
+    options: { variants: [{ src: [local('hanken-grotesk-latin-wght-normal.woff2')], weight: '100 900', style: 'normal', unicodeRange: [...LATIN] }] },
+  },
+  {
+    provider: fontProviders.local(),
+    name: 'Bricolage Grotesque',
+    cssVariable: '--font-bricolage',
+    fallbacks: ['Arial', 'sans-serif'],
+    options: { variants: [{ src: [local('bricolage-grotesque-latin-wdth-normal.woff2')], weight: '200 800', style: 'normal', unicodeRange: [...LATIN] }] },
+  },
 ];

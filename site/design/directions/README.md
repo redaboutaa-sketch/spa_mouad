@@ -49,3 +49,25 @@ sable, bleu canard et terre cuite, plus dense. Risque : ton plus ludique que
 Pas de texte en dégradé, pas de verre dépoli, pas de halo ; animation : un seul
 `data-motion="enter"` par page (accroche), `stagger` sur les destinations et
 les équipements, un `reveal` (carte cadeau) sur l'accueil.
+
+## Refonte du 2026-12-07 — pistes D et E
+Demande du propriétaire : la piste A fait « trop générique » (fond crème, brun,
+ocre, serif : trop proche de l'identité visuelle de Claude). Deux pistes
+nouvelles, tirées des couleurs et matières des photos du client, à choisir :
+
+| Piste | Où la voir | Variété | Densité | Mouvement | `design.motion` |
+|---|---|---|---|---|---|
+| **D — Nuit de hammam** | `/prototypes/direction-d/` — `nuit-hammam.css` | 6 | 4 | 4 | `subtle` |
+| **E — Zellige et bambou** | `/prototypes/direction-e/` — `zellige.css` | 7 | 5 | 3 | `subtle` |
+
+**D** : fond sombre vert-noir (le spa est ouvert le soir, on le choisit souvent
+le soir), laiton pour l'action, arches en tête des photos (portes et niches du
+hammam), Marrakech en rose d'enduit, Bali en jade du mur végétal. Gloock
+(titres à fort contraste) + Hanken Grotesk.
+**E** : clair et franc, aplats de couleur, carreaux à joints visibles, angles
+nets, étoile à huit branches du zellige dessinée pour le site ; Marrakech en
+terre cuite et rouge du verre du sauna, Bali en bleu de la mosaïque.
+Bricolage Grotesque seule (titres étroits, très gras).
+Rien n'est choisi à la place du propriétaire. La piste « Taste Skill » n'est
+pas utilisée : cette référence a été refusée par l'usine (verrou des skills,
+ADR 0006).
