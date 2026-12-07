@@ -129,6 +129,11 @@ export function bookingHref(config: ResolvedConfig, space?: SpaceId): string {
   return space ? `${routes.contact}?espace=${space}` : routes.contact;
 }
 
+/** Lien tel: au format international (numéro français). */
+export function telHref(phone: string): string {
+  return `tel:${phone.replace(/\s+/g, '').replace(/^0/, '+33')}`;
+}
+
 /** Nom commercial affiché (fait brand.name, à défaut la marque du brief). */
 export function brandName(config: ResolvedConfig): string {
   const v = config.facts['brand.name']?.value;

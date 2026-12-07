@@ -3,79 +3,69 @@ import config from 'virtual:factory/config';
 import Site from '../layouts/Site.astro';
 import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
-import Provisional from '../components/Provisional.astro';
 import Fact from '../components/Fact.astro';
 import QuickRequest from '../components/QuickRequest.astro';
-import { bookingHref, equipment, equipmentIcon, routes, spaces } from '../content/site.ts';
+import { bookingHref, equipment, equipmentIcon, routes, spaces, telHref } from '../content/site.ts';
 
 const list = Object.values(spaces);
-const city = config.facts['place.city'];
-const privateClaim = config.facts['claim.privateSpaces'];
+const text = (k: string) => { const v = config.facts[k]?.value; return typeof v === 'string' ? v : null; };
+const city = text('place.city') ?? 'Lille';
+const phone = text('contact.phone');
+const pricing = config.facts['offer.pricing']?.value;
+const seance = pricing && typeof pricing === 'object' ? pricing.seance : null;
 const gift = config.facts['giftcards.offer'];
 ---
 
-<Site title="Deux espaces bien-être privatifs à Lille" description="Deux espaces bien-être à Lille, Marrakech et Bali : jacuzzi, hammam et sauna. Demandez une disponibilité ou une carte cadeau." path="/" current="home">
+<Site title="Deux espaces bien-être privatifs à Lille" description="Marrakech et Bali : deux espaces privatifs à Lille, chacun avec jacuzzi, hammam et sauna. Demandez une disponibilité ou une carte cadeau." path="/" current="home">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-media">
-      <Photo photo={spaces.marrakech.photos[0]!} sizes="(min-width: 64em) 62vw, 100vw" eager focus="focus-low" class="hero-photo" />
-    </div>
     <div class="hero-copy">
-      <div class="hero-route" aria-hidden="true"><Icon name="plane" /><span class="route-line"></span></div>
-      <h1 id="hero-title" data-motion="enter">Embarquez pour une parenthèse <span class="script">d’évasion</span></h1>
-      <p class="hero-lead">
-        Deux espaces {privateClaim && <>privatifs <Provisional k="claim.privateSpaces" /></>} à {typeof city?.value === 'string' ? city.value : 'Lille'}{city?.provisional && <> <Provisional k="place.city" /></>}, chacun avec son jacuzzi, son hammam et son sauna : Marrakech, aux couleurs ocre, et Bali, tout en bambou et en verdure.
+      <h1 id="hero-title" data-motion="enter">Deux voyages derrière une seule porte.</h1>
+      <p class="hero-lead">Marrakech et Bali : deux espaces {config.facts['claim.privateSpaces'] ? 'privatifs ' : ''}à {city}, chacun avec son jacuzzi, son hammam et son sauna.{text('place.hours') && <> {text('place.hours')}.</>}</p>
+      <p class="hero-actions">
+        <a class="button" href={bookingHref(config)}>Demander une disponibilité<Icon name="arrow" /></a>
+        {phone && <a class="tel-link" href={telHref(phone)}><Icon name="phone" />{phone}</a>}
       </p>
     </div>
-    <div class="hero-request">
-      <QuickRequest id="hero" />
-      <p class="quick-note">Une demande, pas une réservation ferme : le spa vous répond pour confirmer le créneau.</p>
+    <div class="hero-media">
+      <Photo photo={spaces.marrakech.photos[0]!} sizes="(min-width: 64em) 34vw, 78vw" eager class="arch hero-arch-a" />
+      <Photo photo={spaces.bali.photos[0]!} sizes="(min-width: 64em) 18vw, 42vw" eager class="arch hero-arch-b" />
     </div>
   </section>
 
-  <section class="destinations" aria-labelledby="destinations-title">
-    <h2 id="destinations-title" class="section-title"><span>Choisissez votre destination</span></h2>
-    <ul class="destination-list" data-motion="stagger">
-      {list.map((s) => {
-        const items = equipment(config, s.equipmentFact).filter((e) => ['jacuzzi', 'hammam', 'sauna'].includes(e.key)).sort((a, b) => ['jacuzzi', 'hammam', 'sauna'].indexOf(a.key) - ['jacuzzi', 'hammam', 'sauna'].indexOf(b.key));
-        return (
-          <li class="destination">
-            <a class="destination-media" href={s.path} tabindex="-1" aria-hidden="true">
-              <Photo photo={s.photos[0]!} sizes="(min-width: 64em) 22rem, (min-width: 40em) 45vw, 100vw" />
-            </a>
-            <div class="destination-body">
-              <p class="destination-kind"><Icon name="ticket" />Destination</p>
-              <h3 class="destination-name"><a href={s.path}>{s.name}</a></h3>
-              {items.length > 0 && (
-                <ul class="amenities" aria-label={`Équipements de l’espace ${s.name}`}>
-                  {items.map((e) => <li><Icon name={equipmentIcon[e.key] ?? 'jacuzzi'} /><span>{e.key === 'jacuzzi' ? 'Jacuzzi' : e.key === 'hammam' ? 'Hammam' : 'Sauna'}</span></li>)}
-                </ul>
-              )}
-              <p class="destination-tagline">{s.tagline} <Provisional k={s.equipmentFact} /></p>
-              <p class="destination-actions">
-                <a class="button" href={s.path}>Découvrir l’espace<Icon name="arrow" /></a>
-                <a class="text-link" href={bookingHref(config, s.id)}>Demander une disponibilité</a>
-              </p>
-            </div>
-          </li>
-        );
-      })}
-    </ul>
+  <section class="hero-request" aria-label="Demande rapide">
+    <QuickRequest id="hero" />
+    <p class="quick-note">{seance && <><span class="quick-price">{seance}</span> · </>}Une demande, pas une réservation ferme : le spa vous répond pour confirmer le créneau.</p>
   </section>
 
-  {gift && (
-    <section class="gift" aria-labelledby="gift-title" data-motion="reveal">
-      <Icon name="gift" class="gift-icon" />
-      <div>
-        <h2 id="gift-title">Offrir une évasion</h2>
-        <p>Une carte cadeau pour l’espace Marrakech ou l’espace Bali. <Fact k="giftcards.offer" />.</p>
+  {list.map((s) => (
+    <section class:list={['space-band', `space-${s.id}`]} id={s.id} aria-labelledby={`${s.id}-title`}>
+      <a class="space-band-media" href={s.path} tabindex="-1" aria-hidden="true">
+        <Photo photo={s.photos[0]!} sizes="(min-width: 64em) 40vw, 100vw" class="arch" />
+      </a>
+      <div class="space-band-body">
+        <h2 id={`${s.id}-title`}><a href={s.path}>Espace {s.name}</a></h2>
+        <p class="space-band-tagline">{s.tagline}</p>
+        <ul class="equipment-lines" data-motion="stagger" aria-label={`Équipements de l’espace ${s.name}`}>
+          {equipment(config, s.equipmentFact).map((e) => <li><Icon name={equipmentIcon[e.key] ?? 'jacuzzi'} /><span>{e.label}</span></li>)}
+        </ul>
+        <p class="space-band-actions">
+          <a class="text-link" href={s.path}>Entrer dans l’espace {s.name}<Icon name="arrow" /></a>
+          <a class="text-link" href={bookingHref(config, s.id)}>Demander une disponibilité</a>
+        </p>
       </div>
-      <a class="button button-ghost" href={routes.giftcards}>Demander une carte cadeau</a>
+      <ul class="space-band-strip" aria-label={`Autres photos de l’espace ${s.name}`}>
+        {s.photos.slice(1, 4).map((p) => <li><Photo photo={p} sizes="(min-width: 64em) 30vw, 33vw" /></li>)}
+      </ul>
     </section>
-  )}
+  ))}
 
-  <section class="practical" aria-labelledby="practical-title">
-    <h2 id="practical-title">Avant de venir</h2>
-    <p>Adresse, horaires, déroulé d’une séance et conditions de réservation sont réunis dans les informations pratiques.</p>
-    <a class="text-link" href={routes.infos}>Lire les informations pratiques<Icon name="arrow" /></a>
+  <section class="visit" aria-labelledby="visit-title" data-motion="reveal">
+    <h2 id="visit-title">Venir</h2>
+    <dl class="visit-list">
+      <div><dt><Icon name="pin" />Adresse</dt><dd><Fact k="place.address" /></dd></div>
+      <div><dt><Icon name="clock" />Horaires</dt><dd><Fact k="place.hours" /></dd></div>
+      {gift && <div><dt><Icon name="gift" />Cartes cadeaux</dt><dd><Fact k="giftcards.offer" /> <a class="text-link" href={routes.giftcards}>En demander une</a></dd></div>}
+    </dl>
+    <a class="text-link" href={routes.infos}>Tarifs, règles et conditions<Icon name="arrow" /></a>
   </section>
 </Site>

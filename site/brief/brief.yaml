@@ -99,10 +99,10 @@ design:
   allowGeneratedIllustrations: false
   motion: subtle
   selectedDirection:
-    id: a-carnet-de-voyage
-    decidedBy: propriétaire du dépôt (message du 2026-12-05)
-    decidedOn: '2026-12-05'
-    note: Piste A « Carnet de voyage », la plus proche de la maquette. Choix d'orientation, pas une approbation du rendu.
+    id: d-nuit-de-hammam
+    decidedBy: propriétaire du dépôt (message du 2026-12-07)
+    decidedOn: '2026-12-07'
+    note: Refonte demandée (piste A jugée trop générique) ; piste D « Nuit de hammam » choisie parmi D et E. Choix d'orientation, pas une approbation du rendu.
   renderApproval: null
 
 hosting:

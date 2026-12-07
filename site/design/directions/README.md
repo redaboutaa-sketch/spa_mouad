@@ -71,3 +71,5 @@ Bricolage Grotesque seule (titres étroits, très gras).
 Rien n'est choisi à la place du propriétaire. La piste « Taste Skill » n'est
 pas utilisée : cette référence a été refusée par l'usine (verrou des skills,
 ADR 0006).
+
+**2026-12-07 : piste D retenue par le propriétaire.** Les prototypes et feuilles de B, C et E sont retirés (historique git) ; `site.css` porte désormais la piste D.

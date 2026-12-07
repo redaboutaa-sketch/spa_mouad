@@ -34,16 +34,16 @@ const inSpaces = current === 'marrakech' || current === 'bali';
     <meta name="robots" content={config.indexable && !noindex ? 'index, follow' : 'noindex, nofollow'} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f6efe4" />
+    <meta name="theme-color" content="#0d1613" />
+    <meta name="color-scheme" content="dark" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:url" content={abs(path)} />
     <link rel="canonical" href={abs(path)} />
-    <Font cssVariable="--font-fraunces" preload={[{ weight: '100 900', style: 'normal' }]} />
-    <Font cssVariable="--font-public-sans" preload={[{ weight: '100 900', style: 'normal' }]} />
-    <Font cssVariable="--font-parisienne" />
+    <Font cssVariable="--font-gloock" preload={[{ weight: '400', style: 'normal' }]} />
+    <Font cssVariable="--font-hanken" preload={[{ weight: '100 900', style: 'normal' }]} />
     <slot name="head" />
   </head>
   <body>
