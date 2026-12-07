@@ -34,6 +34,19 @@ envoi → page « indisponible » (transport de capture injoignable, aucun e-mai
 réel). **Non vérifié** : Traefik (image non téléchargeable dans
 l'environnement de travail), certificat Let's Encrypt, DNS.
 
+## Déploiement observé (sorties fournies par le propriétaire, 2026-12-07)
+- Racine serveur `/opt/spa-mouad` (au lieu de `/srv/spa-lille`, sur demande du propriétaire).
+- `factory-deploy install --activate` : release `spa-lille-preview-dc2022b7f392` (SHA-256
+  `c2208d85…5db5fb6`) installée et active, conteneurs sains, `nginx -t` réussi.
+- DNS : enregistrement A `spa.beaverdata.eu` → `76.13.44.177` ajouté par le
+  propriétaire (le premier essai de certificat a échoué : NXDOMAIN).
+- Traefik : « The server validated our request », certificat Let's Encrypt obtenu
+  après ajout de `tls.domains[0].main` (changement de configuration du routeur).
+- `https://spa.beaverdata.eu/` : `401` sans identifiants, `200` avec.
+
+Mise à jour : nouvelle archive → même commande `factory-deploy install … --activate`
+avec sa propre empreinte ; retour arrière : `FACTORY_ROOT=/opt/spa-mouad factory-deploy rollback --health http://127.0.0.1:18500/ --reload '…'`.
+
 ## Limite
 Derrière Traefik, nginx voit l'adresse du proxy : le limiteur du formulaire
 (5 envois / 10 min par adresse) devient global. Sans effet en préversion sans
