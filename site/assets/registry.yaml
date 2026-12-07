@@ -3,9 +3,9 @@
 # prises le 2026-12-03) ; 1086 × 1448, JPEG progressif, sans EXIF.
 # Aspect très contrasté (traitement HDR du téléphone probable). Aucune trace
 # de retouche générative constatée à l'œil ; ce n'est pas une preuve.
-# AUCUNE n'est approuvée : status candidate, decision null, droits demandés.
-# Tant qu'une photo n'est pas approuvée (décision humaine), le moteur ne
-# l'expose à aucune page : les pages affichent un cadre « photo en attente ».
+# 2026-12-07 : approbation écrite du propriétaire du dépôt (« J'approuve ces
+# photos, prises par le spa, exclure bali-wc ») recopiée telle quelle ; bali-wc
+# exclue. L'agent n'a rien décidé lui-même.
 # `observed` est écrit par `npm run factory:assets -- scan`, jamais à la main.
 schemaVersion: 1
 assets:
@@ -19,19 +19,22 @@ assets:
         statuette de Bouddha au fond, lanternes en bois au sol."
     declared:
       source: client-supplied
-      author: null
+      author: Spa Center Lille (photos prises par le spa, déclaré par le propriétaire du dépôt le 2026-12-07)
       statement: Photo reçue du client dans une archive WhatsApp (dossier d'espace
         d'origine indiqué par le nom de l'archive).
       date: '2026-12-03'
     rights:
-      status: requested
-      scope: null
-      evidenceRef: null
+      status: granted
+      scope: Publication sur le site web du spa (photos prises par le spa).
+      evidenceRef: "message du propriétaire du dépôt dans la session de travail, 2026-12-07 : « J'approuve ces photos, prises par le spa, exclure bali-wc »"
       restrictions: []
       expires: null
     transformations: []
-    status: candidate
-    decision: null
+    status: approved
+    decision:
+      by: propriétaire du dépôt
+      on: '2026-12-07'
+      note: Approbation écrite du 2026-12-07 (« J'approuve ces photos, prises par le spa »).
     observed:
       sha256: 3599e53f4ad9ea689edd664a13935d72c3b6bb247279c1ce09169894b71e207d
       bytes: 342409
@@ -54,19 +57,22 @@ assets:
         sous un mur végétal ; affiches de plages tropicales au mur."
     declared:
       source: client-supplied
-      author: null
+      author: Spa Center Lille (photos prises par le spa, déclaré par le propriétaire du dépôt le 2026-12-07)
       statement: Photo reçue du client dans une archive WhatsApp (dossier d'espace
         d'origine indiqué par le nom de l'archive).
       date: '2026-12-03'
     rights:
-      status: requested
-      scope: null
-      evidenceRef: null
+      status: granted
+      scope: Publication sur le site web du spa (photos prises par le spa).
+      evidenceRef: "message du propriétaire du dépôt dans la session de travail, 2026-12-07 : « J'approuve ces photos, prises par le spa, exclure bali-wc »"
       restrictions: []
       expires: null
     transformations: []
-    status: candidate
-    decision: null
+    status: approved
+    decision:
+      by: propriétaire du dépôt
+      on: '2026-12-07'
+      note: Approbation écrite du 2026-12-07 (« J'approuve ces photos, prises par le spa »).
     observed:
       sha256: adee790d89a6d8d23ef3924e1fb9bfd1a425139bd3ef2dba22a7c849445a8ab9
       bytes: 286225
@@ -90,19 +96,22 @@ assets:
         miroir rond."
     declared:
       source: client-supplied
-      author: null
+      author: Spa Center Lille (photos prises par le spa, déclaré par le propriétaire du dépôt le 2026-12-07)
       statement: Photo reçue du client dans une archive WhatsApp (dossier d'espace
         d'origine indiqué par le nom de l'archive).
       date: '2026-12-03'
     rights:
-      status: requested
-      scope: null
-      evidenceRef: null
+      status: granted
+      scope: Publication sur le site web du spa (photos prises par le spa).
+      evidenceRef: "message du propriétaire du dépôt dans la session de travail, 2026-12-07 : « J'approuve ces photos, prises par le spa, exclure bali-wc »"
       restrictions: []
       expires: null
     transformations: []
-    status: candidate
-    decision: null
+    status: approved
+    decision:
+      by: propriétaire du dépôt
+      on: '2026-12-07'
+      note: Approbation écrite du 2026-12-07 (« J'approuve ces photos, prises par le spa »).
     observed:
       sha256: 450df397f63a11cf8928721a02800760fb4742124177df36888c3ebc7b06b76a
       bytes: 196959
@@ -125,19 +134,22 @@ assets:
         en L, vu par la porte vitrée ouverte."
     declared:
       source: client-supplied
-      author: null
+      author: Spa Center Lille (photos prises par le spa, déclaré par le propriétaire du dépôt le 2026-12-07)
       statement: Photo reçue du client dans une archive WhatsApp (dossier d'espace
         d'origine indiqué par le nom de l'archive).
       date: '2026-12-03'
     rights:
-      status: requested
-      scope: null
-      evidenceRef: null
+      status: granted
+      scope: Publication sur le site web du spa (photos prises par le spa).
+      evidenceRef: "message du propriétaire du dépôt dans la session de travail, 2026-12-07 : « J'approuve ces photos, prises par le spa, exclure bali-wc »"
       restrictions: []
       expires: null
     transformations: []
-    status: candidate
-    decision: null
+    status: approved
+    decision:
+      by: propriétaire du dépôt
+      on: '2026-12-07'
+      note: Approbation écrite du 2026-12-07 (« J'approuve ces photos, prises par le spa »).
     observed:
       sha256: a378ee79f8584a24721f14b0fed63f4073826d35940a6e3184086c65d8eefbad
       bytes: 257907
@@ -161,7 +173,7 @@ assets:
         galets blancs au sol."
     declared:
       source: client-supplied
-      author: null
+      author: Spa Center Lille (photos prises par le spa, déclaré par le propriétaire du dépôt le 2026-12-07)
       statement: Photo reçue du client dans une archive WhatsApp (dossier d'espace
         d'origine indiqué par le nom de l'archive).
       date: '2026-12-03'
@@ -172,8 +184,11 @@ assets:
       restrictions: []
       expires: null
     transformations: []
-    status: candidate
-    decision: null
+    status: excluded
+    decision:
+      by: propriétaire du dépôt
+      on: '2026-12-07'
+      note: Exclue à sa demande (« exclure bali-wc »).
     observed:
       sha256: fd6f5d4aacdb42b203c1e0dcd44a1a9410a966e4bf852cb26b303718e98f8366
       bytes: 182891
@@ -197,19 +212,22 @@ assets:
         plafond en bambou."
     declared:
       source: client-supplied
-      author: null
+      author: Spa Center Lille (photos prises par le spa, déclaré par le propriétaire du dépôt le 2026-12-07)
       statement: Photo reçue du client dans une archive WhatsApp (dossier d'espace
         d'origine indiqué par le nom de l'archive).
       date: '2026-12-03'
     rights:
-      status: requested
-      scope: null
-      evidenceRef: null
+      status: granted
+      scope: Publication sur le site web du spa (photos prises par le spa).
+      evidenceRef: "message du propriétaire du dépôt dans la session de travail, 2026-12-07 : « J'approuve ces photos, prises par le spa, exclure bali-wc »"
       restrictions: []
       expires: null
     transformations: []
-    status: candidate
-    decision: null
+    status: approved
+    decision:
+      by: propriétaire du dépôt
+      on: '2026-12-07'
+      note: Approbation écrite du 2026-12-07 (« J'approuve ces photos, prises par le spa »).
     observed:
       sha256: c313089d75bd371c325148a4b2c32b45351326d96c86c9ba98052e2eb0ad7f01
       bytes: 353287
@@ -233,19 +251,22 @@ assets:
         Maroc."
     declared:
       source: client-supplied
-      author: null
+      author: Spa Center Lille (photos prises par le spa, déclaré par le propriétaire du dépôt le 2026-12-07)
       statement: Photo reçue du client dans une archive WhatsApp (dossier d'espace
         d'origine indiqué par le nom de l'archive).
       date: '2026-12-03'
     rights:
-      status: requested
-      scope: null
-      evidenceRef: null
+      status: granted
+      scope: Publication sur le site web du spa (photos prises par le spa).
+      evidenceRef: "message du propriétaire du dépôt dans la session de travail, 2026-12-07 : « J'approuve ces photos, prises par le spa, exclure bali-wc »"
       restrictions: []
       expires: null
     transformations: []
-    status: candidate
-    decision: null
+    status: approved
+    decision:
+      by: propriétaire du dépôt
+      on: '2026-12-07'
+      note: Approbation écrite du 2026-12-07 (« J'approuve ces photos, prises par le spa »).
     observed:
       sha256: d615903a88de5f62af7c4cedc471f93ef1b7532b66f9a9d12c5bd98dfe835181
       bytes: 198073
@@ -269,19 +290,22 @@ assets:
         tables basses en fer forgé."
     declared:
       source: client-supplied
-      author: null
+      author: Spa Center Lille (photos prises par le spa, déclaré par le propriétaire du dépôt le 2026-12-07)
       statement: Photo reçue du client dans une archive WhatsApp (dossier d'espace
         d'origine indiqué par le nom de l'archive).
       date: '2026-12-03'
     rights:
-      status: requested
-      scope: null
-      evidenceRef: null
+      status: granted
+      scope: Publication sur le site web du spa (photos prises par le spa).
+      evidenceRef: "message du propriétaire du dépôt dans la session de travail, 2026-12-07 : « J'approuve ces photos, prises par le spa, exclure bali-wc »"
       restrictions: []
       expires: null
     transformations: []
-    status: candidate
-    decision: null
+    status: approved
+    decision:
+      by: propriétaire du dépôt
+      on: '2026-12-07'
+      note: Approbation écrite du 2026-12-07 (« J'approuve ces photos, prises par le spa »).
     observed:
       sha256: 1399bb619173346cae9a060b5abb2540cdc31872a292c2069107c09eac241d0f
       bytes: 241730
@@ -305,19 +329,22 @@ assets:
         ajourées."
     declared:
       source: client-supplied
-      author: null
+      author: Spa Center Lille (photos prises par le spa, déclaré par le propriétaire du dépôt le 2026-12-07)
       statement: Photo reçue du client dans une archive WhatsApp (dossier d'espace
         d'origine indiqué par le nom de l'archive).
       date: '2026-12-03'
     rights:
-      status: requested
-      scope: null
-      evidenceRef: null
+      status: granted
+      scope: Publication sur le site web du spa (photos prises par le spa).
+      evidenceRef: "message du propriétaire du dépôt dans la session de travail, 2026-12-07 : « J'approuve ces photos, prises par le spa, exclure bali-wc »"
       restrictions: []
       expires: null
     transformations: []
-    status: candidate
-    decision: null
+    status: approved
+    decision:
+      by: propriétaire du dépôt
+      on: '2026-12-07'
+      note: Approbation écrite du 2026-12-07 (« J'approuve ces photos, prises par le spa »).
     observed:
       sha256: 2e614276126e7d11839fea3a2008f93ca5d62ec77ae8c2a7a7a5d5cc1a71db68
       bytes: 238156
@@ -341,19 +368,22 @@ assets:
         éclairée de lanternes."
     declared:
       source: client-supplied
-      author: null
+      author: Spa Center Lille (photos prises par le spa, déclaré par le propriétaire du dépôt le 2026-12-07)
       statement: Photo reçue du client dans une archive WhatsApp (dossier d'espace
         d'origine indiqué par le nom de l'archive).
       date: '2026-12-03'
     rights:
-      status: requested
-      scope: null
-      evidenceRef: null
+      status: granted
+      scope: Publication sur le site web du spa (photos prises par le spa).
+      evidenceRef: "message du propriétaire du dépôt dans la session de travail, 2026-12-07 : « J'approuve ces photos, prises par le spa, exclure bali-wc »"
       restrictions: []
       expires: null
     transformations: []
-    status: candidate
-    decision: null
+    status: approved
+    decision:
+      by: propriétaire du dépôt
+      on: '2026-12-07'
+      note: Approbation écrite du 2026-12-07 (« J'approuve ces photos, prises par le spa »).
     observed:
       sha256: 379d177ce38fdadb91c7c442e35e62746e9c6099f0dfd93f7845189ae8241565
       bytes: 163228
@@ -377,19 +407,22 @@ assets:
         et décor oriental."
     declared:
       source: client-supplied
-      author: null
+      author: Spa Center Lille (photos prises par le spa, déclaré par le propriétaire du dépôt le 2026-12-07)
       statement: Photo reçue du client dans une archive WhatsApp (dossier d'espace
         d'origine indiqué par le nom de l'archive).
       date: '2026-12-03'
     rights:
-      status: requested
-      scope: null
-      evidenceRef: null
+      status: granted
+      scope: Publication sur le site web du spa (photos prises par le spa).
+      evidenceRef: "message du propriétaire du dépôt dans la session de travail, 2026-12-07 : « J'approuve ces photos, prises par le spa, exclure bali-wc »"
       restrictions: []
       expires: null
     transformations: []
-    status: candidate
-    decision: null
+    status: approved
+    decision:
+      by: propriétaire du dépôt
+      on: '2026-12-07'
+      note: Approbation écrite du 2026-12-07 (« J'approuve ces photos, prises par le spa »).
     observed:
       sha256: 79afa4b703ad44588b4002c12e4d27f21b5995f3e80b610d21206b0f4526b2ca
       bytes: 195326
