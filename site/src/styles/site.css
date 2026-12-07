@@ -482,8 +482,8 @@ img.arch,
   width: var(--page);
   margin-inline: auto;
   display: grid;
-  gap: var(--space-7);
-  padding-block: clamp(2.5rem, 7vw, 6rem) var(--space-6);
+  gap: var(--space-6) var(--space-7);
+  padding-block: clamp(1.5rem, 4vw, 3.5rem) var(--space-4);
 }
 
 .hero h1 {
@@ -519,47 +519,32 @@ img.arch,
   color: var(--gold);
 }
 
+/* Deux arches côte à côte, hauteur bornée par l'écran : le héros tient
+   dans la première vue. Les classes portent sur l'image (ou le cadre en
+   attente), quel que soit l'élément qui l'enveloppe (<picture>). */
 .hero-media {
-  position: relative;
-  min-height: 24rem;
-}
-
-.hero-media > .hero-arch-a {
-  position: absolute;
-  inset: 0 0 0 22%;
-  width: 78%;
-  height: 100%;
-}
-
-.hero-media > .hero-arch-b {
-  position: absolute;
-  left: 0;
-  bottom: -1.5rem;
-  width: 44%;
-  height: 62%;
-  border: 6px solid var(--paper);
-}
-
-/* Cadres en attente : dans le flux, pour que le texte agrandi ne déborde pas. */
-.hero-media:has(.photo-pending) {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   align-items: end;
   gap: var(--space-3);
+}
+
+.hero-media > * {
+  min-width: 0;
+}
+
+.hero-media .hero-arch-a {
+  grid-area: 1 / 1;
+  height: clamp(11rem, 32svh, 18rem);
+}
+
+.hero-media .hero-arch-b {
+  grid-area: 1 / 2;
+  height: clamp(8.5rem, 24svh, 13.5rem);
+}
+
+.hero-media .photo-pending {
   min-height: 0;
-}
-
-.hero-media > .photo-pending {
-  position: static;
-  width: auto;
-  height: auto;
-  min-height: 16rem;
-  border: 0;
-}
-
-.hero-media > .photo-pending.hero-arch-a {
-  order: 2;
-  min-height: 22rem;
 }
 
 /* ── Demande rapide ──────────────────────────────────────────────────── */
@@ -568,7 +553,7 @@ img.arch,
   margin-inline: auto;
   display: grid;
   gap: var(--space-3);
-  padding-block: var(--space-6) var(--space-7);
+  padding-block: var(--space-4) var(--space-7);
 }
 
 .quick {
@@ -1259,8 +1244,12 @@ img.arch,
     align-items: center;
   }
 
-  .hero-media {
-    min-height: 38rem;
+  .hero-media .hero-arch-a {
+    height: clamp(18rem, 56svh, 34rem);
+  }
+
+  .hero-media .hero-arch-b {
+    height: clamp(13rem, 40svh, 24rem);
   }
 
   .space-band {
