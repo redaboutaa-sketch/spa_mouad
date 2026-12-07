@@ -73,3 +73,20 @@ pas utilisée : cette référence a été refusée par l'usine (verrou des skill
 ADR 0006).
 
 **2026-12-07 : piste D retenue par le propriétaire.** Les prototypes et feuilles de B, C et E sont retirés (historique git) ; `site.css` porte désormais la piste D.
+
+## Palettes claires proposées (2026-12-07)
+Demande du propriétaire : « couleurs moins sombres et joviales », la piste D
+paraissant « vieux jeu ». Structure, arches, typographie et photos inchangées ;
+seules les couleurs changent (`palettes/*.css`, surcharges des variables de
+`src/styles/site.css`). Captures : `palettes/<nom>-{accueil,espaces,marrakech,mobile}.webp`,
+rendues dans une copie locale du site (rien de publié).
+
+| Palette | Fond | En-tête | Bouton | Marrakech | Bali |
+|---|---|---|---|---|---|
+| **Lagon** | blanc d'eau `#f4fbfa` | turquoise profond | corail | terre cuite | vert feuille |
+| **Sorbet** | rose poudré `#fff6f4` | aubergine | mandarine | framboise | menthe |
+| **Riviera** | bleu ciel `#f5f9ff` | cobalt | jaune soleil | orange brûlé | émeraude |
+
+Contrastes calculés pour chacune (texte ≥ 4,5:1, icônes et bordures de champ
+≥ 3:1) : tous conformes. **Aucune n'est retenue** tant que le propriétaire n'a
+pas choisi.

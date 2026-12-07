@@ -1,0 +1,18 @@
+/* Palette « Lagon » — proposition du 2026-12-07 (non retenue tant que le
+   propriétaire ne l'a pas choisie). Clair et frais : eau turquoise, corail,
+   soleil ; Marrakech en terre cuite, Bali en vert feuille. */
+:root {
+  --paper: #f4fbfa; --paper-2: #e4f5f3; --paper-3: #d2ece8; --card: #ffffff;
+  --ink: #12313a; --ink-2: #44626a;
+  --cocoa: #0e5560; --on-dark: #f4fbfa; --on-dark-2: #c3e3e2; --gold: #ffc857;
+  --ochre: #ff6b57; --ochre-hover: #ff8a78; --brass-ink: #12313a;
+  --link: #b8372a; --link-hover: #8f2a20; --icon: #0f8a82; --icon-text: #0b6f69;
+  --rose: #b8432a; --rose-bg: #ffe9e1; --jade: #0b7356; --jade-bg: #dcf3e9;
+  --line: rgb(18 49 58 / 0.14); --line-strong: #678c90; --focus: #0e5560;
+  --error: #b42318; --error-bg: #fdecea; --placeholder: #5f7b81;
+  --shadow: 0 1px 2px rgb(20 30 40 / 0.08), 0 10px 28px -12px rgb(20 30 40 / 0.22);
+  --shadow-raised: 0 2px 4px rgb(20 30 40 / 0.1), 0 20px 44px -16px rgb(20 30 40 / 0.3);
+  color-scheme: light;
+}
+/* Légende des photos : texte clair sur dégradé sombre, quelle que soit la palette. */
+.ambiance-space { color: var(--on-photo); }

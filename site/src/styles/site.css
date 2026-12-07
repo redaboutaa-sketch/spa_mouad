@@ -32,6 +32,15 @@
   --focus: #e3b25e;
   --error: #ff9d8a;
   --error-bg: #2b1512;
+  /* Rôles : texte de lien, icônes (non textuelles, ≥ 3:1), petits intitulés
+     colorés (texte, ≥ 4,5:1), texte d'aide des champs. */
+  --link: var(--ochre);
+  --link-hover: var(--ochre-hover);
+  --icon: var(--gold);
+  --icon-text: var(--gold);
+  --placeholder: #8f9a93;
+  /* Légendes posées sur les photos (dégradé sombre fixe). */
+  --on-photo: #f6f3ee;
 
   --font-display: var(--font-gloock), Georgia, serif;
   --font-text: var(--font-hanken), Arial, sans-serif;
@@ -407,14 +416,14 @@ main:focus {
   align-items: center;
   gap: 0.4em;
   min-height: 44px;
-  color: var(--ochre);
+  color: var(--link);
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--ochre) 40%, transparent);
+  text-decoration-color: color-mix(in srgb, var(--link) 40%, transparent);
 }
 
 .text-link:hover {
-  color: var(--ochre-hover);
+  color: var(--link-hover);
   text-decoration-color: currentColor;
 }
 
@@ -516,7 +525,7 @@ img.arch,
 }
 
 .tel-link .icon {
-  color: var(--gold);
+  color: var(--icon);
 }
 
 /* Deux arches côte à côte, hauteur bornée par l'écran : le héros tient
@@ -575,7 +584,7 @@ img.arch,
 
 .quick-field .icon {
   grid-row: span 2;
-  color: var(--gold);
+  color: var(--icon);
 }
 
 .quick-field label {
@@ -597,7 +606,7 @@ img.arch,
 }
 
 .quick-field input::placeholder {
-  color: #8f9a93;
+  color: var(--placeholder);
 }
 
 .quick-submit {
@@ -656,19 +665,19 @@ img.arch,
 }
 
 .ambiance-toggle:hover {
-  border-color: var(--gold);
+  border-color: var(--icon);
 }
 
 /* Pause : deux barres ; lecture : triangle. */
 .ambiance-toggle-icon {
   inline-size: 0.7em;
   block-size: 0.8em;
-  border-inline: 0.22em solid var(--gold);
+  border-inline: 0.22em solid var(--icon);
 }
 
 .ambiance-toggle[aria-pressed='true'] .ambiance-toggle-icon {
   border: 0;
-  background: var(--gold);
+  background: var(--icon);
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 
@@ -722,8 +731,8 @@ img.arch,
   gap: var(--space-1);
   margin: 0;
   padding: var(--space-8) clamp(0.75rem, 3vw, 2rem) clamp(0.75rem, 2.5vw, 1.75rem);
-  background: linear-gradient(to top, rgb(13 22 19 / 0.92), rgb(13 22 19 / 0.6) 55%, transparent);
-  color: var(--ink);
+  background: linear-gradient(to top, rgb(10 14 18 / 0.88), rgb(10 14 18 / 0.55) 55%, transparent);
+  color: var(--on-photo);
   font-size: 0.9375rem;
   line-height: 1.35;
   text-wrap: balance;
@@ -918,7 +927,7 @@ img.arch,
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  color: var(--gold);
+  color: var(--icon-text);
   font-weight: 600;
 }
 
@@ -1010,7 +1019,7 @@ img.arch,
 .equipment .icon {
   width: 1.75rem;
   height: 1.75rem;
-  color: var(--ochre);
+  color: var(--icon);
 }
 
 .gallery {
@@ -1061,7 +1070,7 @@ img.arch,
 }
 
 .facts dt .icon {
-  color: var(--ochre);
+  color: var(--icon);
 }
 
 .facts dd {
@@ -1089,7 +1098,7 @@ img.arch,
   top: 0.7em;
   width: 0.45em;
   height: 1px;
-  background: var(--ochre);
+  background: var(--icon);
 }
 
 .fact-list > .fact-list-flag::before {
@@ -1323,7 +1332,7 @@ img.arch,
 }
 
 .side-block .icon {
-  color: var(--terracotta);
+  color: var(--icon);
 }
 
 /* ── Pied de page ───────────────────────────────────────────────────── */

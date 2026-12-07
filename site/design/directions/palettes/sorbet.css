@@ -1,0 +1,18 @@
+/* Palette « Sorbet » — proposition du 2026-12-07 (non retenue tant que le
+   propriétaire ne l'a pas choisie). Gaie et douce : rose poudré, mandarine,
+   aubergine ; Marrakech en framboise, Bali en menthe. */
+:root {
+  --paper: #fff6f4; --paper-2: #ffe9e4; --paper-3: #ffdcd4; --card: #ffffff;
+  --ink: #2b1838; --ink-2: #5d4a6a;
+  --cocoa: #3b1d4f; --on-dark: #fff6f4; --on-dark-2: #e3cfe6; --gold: #ffb347;
+  --ochre: #ff8c42; --ochre-hover: #ffa366; --brass-ink: #2b1838;
+  --link: #a83c0b; --link-hover: #7f2d08; --icon: #d6531a; --icon-text: #a83c0b;
+  --rose: #b01f55; --rose-bg: #ffe3ec; --jade: #08715f; --jade-bg: #d9f5ee;
+  --line: rgb(43 24 56 / 0.13); --line-strong: #8a7895; --focus: #3b1d4f;
+  --error: #b42318; --error-bg: #ffe8e6; --placeholder: #7a6886;
+  --shadow: 0 1px 2px rgb(20 30 40 / 0.08), 0 10px 28px -12px rgb(20 30 40 / 0.22);
+  --shadow-raised: 0 2px 4px rgb(20 30 40 / 0.1), 0 20px 44px -16px rgb(20 30 40 / 0.3);
+  color-scheme: light;
+}
+/* Légende des photos : texte clair sur dégradé sombre, quelle que soit la palette. */
+.ambiance-space { color: var(--on-photo); }

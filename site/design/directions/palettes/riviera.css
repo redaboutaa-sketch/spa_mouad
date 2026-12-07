@@ -1,0 +1,18 @@
+/* Palette « Riviera » — proposition du 2026-12-07 (non retenue tant que le
+   propriétaire ne l'a pas choisie). Ensoleillée : bleu ciel, cobalt, jaune
+   soleil ; Marrakech en orange brûlé, Bali en vert émeraude. */
+:root {
+  --paper: #f5f9ff; --paper-2: #e6f0fd; --paper-3: #d6e6fb; --card: #ffffff;
+  --ink: #14213d; --ink-2: #445472;
+  --cocoa: #1d3c78; --on-dark: #f5f9ff; --on-dark-2: #c7d5f0; --gold: #ffd23f;
+  --ochre: #ffd23f; --ochre-hover: #ffdf6e; --brass-ink: #14213d;
+  --link: #1d4ed8; --link-hover: #1e3a8a; --icon: #d9661c; --icon-text: #b4510f;
+  --rose: #b4441f; --rose-bg: #fde9df; --jade: #0f7253; --jade-bg: #def3ea;
+  --line: rgb(20 33 61 / 0.13); --line-strong: #6f82a8; --focus: #1d3c78;
+  --error: #b42318; --error-bg: #fdecea; --placeholder: #66748f;
+  --shadow: 0 1px 2px rgb(20 30 40 / 0.08), 0 10px 28px -12px rgb(20 30 40 / 0.22);
+  --shadow-raised: 0 2px 4px rgb(20 30 40 / 0.1), 0 20px 44px -16px rgb(20 30 40 / 0.3);
+  color-scheme: light;
+}
+/* Légende des photos : texte clair sur dégradé sombre, quelle que soit la palette. */
+.ambiance-space { color: var(--on-photo); }

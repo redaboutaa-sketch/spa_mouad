@@ -1,0 +1,4 @@
+# Captures brutes des outils de revue (PNG pleine page, plusieurs Mo chacune) :
+# régénérées à chaque passage, jamais versionnées. Seuls `site/review.json` et
+# les aperçus allégés de `apercu/` (WebP) le sont.
+*.png
