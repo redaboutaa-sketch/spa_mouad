@@ -39,6 +39,10 @@ export interface Space {
   /** Texte éditorial : ne décrit que ce que montrent les photos. */
   tagline: string;
   intro: string[];
+  /** Accroche courte de la carte « destination » (maquette du 2026-12-08). */
+  cardTagline: string;
+  /** Équipements résumés pour la carte (repris des faits d'équipement). */
+  highlights: string[];
   photos: PhotoRef[];
 }
 
@@ -54,6 +58,8 @@ export const spaces: Record<SpaceId, Space> = {
       'Un espace aux couleurs chaudes : enduits rose orangé, suspensions en métal ajouré, tables basses en fer forgé et une mosaïque de photographies du Maroc.',
       'Le jacuzzi occupe la pièce principale ; le sauna, le hammam et la douche sont réunis dans la salle voisine.',
     ],
+    cardTagline: 'Une escapade orientale au cœur de Lille.',
+    highlights: ['Jacuzzi', 'Hammam', 'Sauna', 'Espace détente privatif'],
     photos: [
       { id: 'marrakech-jacuzzi', label: 'Jacuzzi éclairé, lit en fer forgé au fond' },
       { id: 'marrakech-salle-sauna', label: 'Salle du sauna, porte vitrée rouge' },
@@ -73,6 +79,8 @@ export const spaces: Record<SpaceId, Space> = {
       'Un espace aux tons de bois et de verdure : plafond et parois en bambou, mur végétal au-dessus du jacuzzi, lanternes posées au sol.',
       'Le hammam carrelé, le sauna en bois et la salle d’eau prolongent la pièce du jacuzzi ; un lit de massage est installé dans une alcôve de bambou.',
     ],
+    cardTagline: 'Une immersion tropicale pour oublier le quotidien.',
+    highlights: ['Jacuzzi', 'Hammam', 'Sauna', 'Deux espaces détente', 'Lit de massage'],
     photos: [
       { id: 'bali-jacuzzi', label: 'Jacuzzi sous le mur végétal' },
       { id: 'bali-lit-massage', label: 'Lit de massage dans l’alcôve de bambou' },
@@ -96,7 +104,7 @@ export const equipmentIcon: Record<string, IconName> = {
 
 export const chrome = {
   skip: 'Aller au contenu',
-  nav: { spaces: 'Nos univers', infos: 'Infos pratiques', giftcards: 'Cartes cadeaux', book: 'Réserver', main: 'Navigation principale' },
+  nav: { spaces: 'Nos destinations', infos: 'Infos pratiques', giftcards: 'Cartes cadeaux', book: 'Réserver', main: 'Navigation principale' },
   preview: 'Site en préversion : le formulaire n’envoie pas encore les demandes. Pour réserver, appelez le spa.',
   provisional: 'à confirmer',
   missing: 'information à venir',

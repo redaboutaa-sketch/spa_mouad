@@ -1,10 +1,11 @@
 ---
 /**
  * Demande rapide (la « barre de recherche » de la maquette). Ce n'est PAS une
- * recherche de disponibilités : il n'existe aucune donnée de disponibilité sur
- * un site statique. Le formulaire envoie, par GET, l'espace, la date et le
- * nombre de personnes vers la page de demande, qui les reprend (avec
- * JavaScript) dans le formulaire complet.
+ * recherche de disponibilités : le spa n'a pas de logiciel de réservation
+ * (confirmé par le propriétaire le 2026-12-08). Le formulaire envoie, par GET,
+ * la destination, la date, le nombre de personnes et la durée vers la page de
+ * demande, qui les reprend (avec JavaScript) dans le formulaire complet.
+ * Durées : celles du fait confirmé offer.durations.
  */
 import Icon from './Icon.astro';
 import { routes, spaces } from '../content/site.ts';
@@ -13,10 +14,10 @@ const { id = 'qr' } = Astro.props;
 ---
 <form class="quick" method="get" action={routes.contact} aria-label="Demande de disponibilité">
   <div class="quick-field">
-    <Icon name="ticket" />
-    <label for={`${id}-espace`}>Espace</label>
+    <Icon name="pin" />
+    <label for={`${id}-espace`}>Destination</label>
     <select id={`${id}-espace`} name="espace">
-      <option value="indifferent">L’un ou l’autre</option>
+      <option value="indifferent">Au choix</option>
       {Object.values(spaces).map((s) => <option value={s.id}>{s.name}</option>)}
     </select>
   </div>
@@ -27,11 +28,19 @@ const { id = 'qr' } = Astro.props;
   </div>
   <div class="quick-field">
     <Icon name="people" />
-    <label for={`${id}-participants`}>Personnes</label>
+    <label for={`${id}-participants`}>Participants</label>
     <select id={`${id}-participants`} name="participants">
       <option value="p1">1 personne</option>
       <option value="p2" selected>2 personnes</option>
       <option value="p3_plus">3 ou plus</option>
+    </select>
+  </div>
+  <div class="quick-field">
+    <Icon name="clock" />
+    <label for={`${id}-duree`}>Durée</label>
+    <select id={`${id}-duree`} name="duree">
+      <option value="Séance de 2 heures">2 heures</option>
+      <option value="Nuitée privative (21 h – 11 h)">Nuitée (21 h – 11 h)</option>
     </select>
   </div>
   <button class="button quick-submit" type="submit">Demander une disponibilité<Icon name="arrow" /></button>

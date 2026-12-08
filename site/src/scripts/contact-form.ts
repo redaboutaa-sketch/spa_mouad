@@ -93,7 +93,7 @@ export function initContactForm(): void {
 }
 
 /**
- * Préremplissage depuis l'adresse (?espace=bali&date=…&participants=p2, ou
+ * Préremplissage depuis l'adresse (?espace=bali&date=…&participants=p2&duree=…, ou
  * #cartes-cadeaux), utilisé par la demande rapide de l'accueil et les boutons
  * des pages d'espace. Seules les valeurs prévues par le contrat sont reprises.
  * Sans JavaScript, le formulaire reste simplement vide.
@@ -103,7 +103,7 @@ export function prefillFromLocation(): void {
   if (!form) return;
   const params = new URLSearchParams(location.search);
   if (location.hash === '#cartes-cadeaux' && !params.has('demande')) params.set('demande', 'carte_cadeau');
-  if ((params.has('espace') || params.has('date') || params.has('participants')) && !params.has('demande')) params.set('demande', 'disponibilite');
+  if ((params.has('espace') || params.has('date') || params.has('participants') || params.has('duree')) && !params.has('demande')) params.set('demande', 'disponibilite');
   for (const name of ['demande', 'espace', 'participants', 'date', 'duree']) {
     const value = params.get(name);
     const el = form.elements.namedItem(name);

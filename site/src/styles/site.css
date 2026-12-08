@@ -1,49 +1,53 @@
 /*
- * Site du spa — structure de la piste D (arches en tête des photos), palette
- * claire « Riviera » (choisie par le propriétaire le 2026-12-07) : bleu ciel,
- * en-tête cobalt, boutons jaune soleil ; Marrakech en orange brûlé, Bali en
- * émeraude. Gloock (titres) + Hanken Grotesk (texte).
+ * Site du spa — refonte « ivoire et bronze » d'après la maquette du
+ * propriétaire (2026-12-08) : fond ivoire, sable, bronze, brun profond ;
+ * Playfair Display (titres) + DM Sans (texte) ; boutons légèrement arrondis.
+ * Parcours par demande de disponibilité (aucun logiciel de réservation).
  * Réglages : variété 6 · densité 4 · mouvement 4 (design.motion: subtle).
  */
 
 :root {
-  --paper: #f5f9ff;
-  --paper-2: #e6f0fd;
-  --paper-3: #d6e6fb;
+  --paper: #faf8f4;
+  --paper-2: #f3ede4;
+  --paper-3: #e9dfd2;
   --card: #ffffff;
-  --ink: #14213d;
-  --ink-2: #445472;
-  --cocoa: #1d3c78;
+  --ink: #49392f;
+  --ink-2: #66564b;
+  --cocoa: #49392f;
   --cocoa-2: #2a4f94;
-  --on-dark: #f5f9ff;
-  --on-dark-2: #c7d5f0;
-  --gold: #ffd23f;
-  --ochre: #ffd23f;
-  --ochre-hover: #ffdf6e;
-  --brass-ink: #14213d;
+  --on-dark: #faf8f4;
+  --on-dark-2: #e3d6c6;
+  --gold: #d9b88f;
+  --ochre: #8a6843;
+  --ochre-hover: #6f5233;
+  --brass-ink: #ffffff;
   --terracotta: #b4441f;
-  --rose: #b4441f;
-  --rose-bg: #fde9df;
-  --jade: #0f7253;
-  --jade-bg: #def3ea;
+  --rose: #9a4529;
+  --rose-bg: #f6eae0;
+  --jade: #4c6837;
+  --jade-bg: #edf0e4;
   --accent: var(--gold);
-  --line: rgb(20 33 61 / 0.13);
-  --line-strong: #6f82a8;
-  --focus: #1d3c78;
-  --error: #b42318;
-  --error-bg: #fdecea;
+  --line: rgb(73 57 47 / 0.14);
+  --line-strong: #9a8878;
+  --focus: #49392f;
+  --error: #a3261b;
+  --error-bg: #fbeae6;
   /* Rôles : texte de lien, icônes (non textuelles, ≥ 3:1), petits intitulés
      colorés (texte, ≥ 4,5:1), texte d'aide des champs. */
-  --link: #1d4ed8;
-  --link-hover: #1e3a8a;
-  --icon: #d9661c;
-  --icon-text: #b4510f;
-  --placeholder: #66748f;
+  --link: #7a5a36;
+  --link-hover: #5c4226;
+  --icon: #8f6c46;
+  --icon-text: #7a5a36;
+  --placeholder: #7d6e62;
   /* Légendes posées sur les photos (dégradé sombre fixe). */
   --on-photo: #f6f3ee;
+  /* En-tête clair (maquette) ; pied de page en brun profond. */
+  --header-bg: #faf8f4;
+  --header-ink: #49392f;
+  --header-accent: #a17d56;
 
-  --font-display: var(--font-gloock), Georgia, serif;
-  --font-text: var(--font-hanken), Arial, sans-serif;
+  --font-display: var(--font-playfair), Georgia, serif;
+  --font-text: var(--font-dmsans), Arial, sans-serif;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -55,17 +59,18 @@
   --space-8: 4.5rem;
   --space-9: 6rem;
   --radius: 0.75rem;
+  --radius-button: 0.5rem;
   --radius-pill: 999px;
   /* Arche : demi-cercle en tête (rayons ramenés à la demi-largeur par le navigateur). */
   --arch: 999px 999px 0.5rem 0.5rem;
-  --shadow: 0 1px 2px rgb(20 30 40 / 0.08), 0 10px 28px -12px rgb(20 30 40 / 0.22);
-  --shadow-raised: 0 2px 4px rgb(20 30 40 / 0.1), 0 20px 44px -16px rgb(20 30 40 / 0.3);
+  --shadow: 0 1px 2px rgb(73 57 47 / 0.06), 0 12px 32px -14px rgb(73 57 47 / 0.22);
+  --shadow-raised: 0 2px 4px rgb(73 57 47 / 0.08), 0 24px 48px -18px rgb(73 57 47 / 0.32);
   --page: min(100% - 2.5rem, 80rem);
   --z-header: 10;
   --z-menu: 20;
 
   color-scheme: light;
-  accent-color: var(--gold);
+  accent-color: var(--ochre);
 }
 
 *,
@@ -105,9 +110,9 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.015em;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
   text-wrap: balance;
   overflow-wrap: break-word;
   hyphens: auto;
@@ -226,8 +231,9 @@ main:focus {
 .site-header {
   position: relative;
   z-index: var(--z-header);
-  background: var(--cocoa);
-  color: var(--on-dark);
+  background: var(--header-bg);
+  color: var(--header-ink);
+  border-bottom: 1px solid var(--line);
 }
 
 .header-inner {
@@ -267,7 +273,7 @@ main:focus {
   font-weight: 600;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--header-accent);
 }
 
 .nav-list {
@@ -287,7 +293,7 @@ main:focus {
   min-height: 44px;
   padding: 0 var(--space-3);
   border-radius: var(--radius-pill);
-  color: var(--on-dark);
+  color: var(--header-ink);
   font-size: 0.9875rem;
   text-decoration: none;
   cursor: pointer;
@@ -296,9 +302,9 @@ main:focus {
 .nav-link:hover,
 .nav-link[aria-current='page'],
 .nav-link.is-current {
-  color: #fff;
+  color: var(--header-ink);
   text-decoration: underline;
-  text-decoration-color: var(--gold);
+  text-decoration-color: var(--header-accent);
 }
 
 .menu {
@@ -364,7 +370,7 @@ main:focus {
   min-height: 48px;
   padding: 0.7rem 1.4rem;
   border: 0;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-button);
   background: var(--ochre);
   color: var(--brass-ink);
   font: inherit;
@@ -392,7 +398,7 @@ main:focus {
 .button-small {
   min-height: 44px;
   padding: 0.5rem 1.1rem;
-  background: var(--gold);
+  background: var(--ochre);
   color: var(--brass-ink);
 }
 
@@ -403,8 +409,8 @@ main:focus {
 
 .button-ghost {
   background: transparent;
-  color: var(--ink);
-  box-shadow: inset 0 0 0 1.5px var(--ochre);
+  color: var(--link);
+  box-shadow: inset 0 0 0 1.5px var(--icon);
 }
 
 .button-ghost:hover {
@@ -486,34 +492,93 @@ img.arch,
   padding-top: 30%;
 }
 
-/* ── Accueil : héros ─────────────────────────────────────────────────── */
+/* ── Accueil : héros (grande photo réelle, texte centré) ───────────── */
+.kicker {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--icon-text);
+}
+
 .hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(30rem, 74svh, 44rem);
+  overflow: hidden;
+  color: var(--on-photo);
+}
+
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.hero-photo .hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 58%;
+}
+
+/* Voile sombre non destructif : lisibilité du texte sur la photo. */
+.hero-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgb(28 20 14 / 0.62), rgb(28 20 14 / 0.38) 70%),
+    linear-gradient(to bottom, rgb(28 20 14 / 0.35), transparent 35%, rgb(28 20 14 / 0.55));
+}
+
+.hero-copy {
   width: var(--page);
   margin-inline: auto;
   display: grid;
-  gap: var(--space-6) var(--space-7);
-  padding-block: clamp(1.5rem, 4vw, 3.5rem) var(--space-4);
+  justify-items: center;
+  gap: var(--space-4);
+  padding-block: clamp(3rem, 9svh, 6rem) clamp(6rem, 14svh, 8rem);
+  text-align: center;
+}
+
+.hero .kicker {
+  color: var(--on-photo);
 }
 
 .hero h1 {
-  font-size: clamp(2.75rem, 1.6rem + 5vw, 6rem);
-  line-height: 0.98;
-  max-width: 12ch;
+  max-width: 18ch;
+  color: #fff;
+  font-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.25rem);
+  text-wrap: balance;
+  line-height: 1.04;
 }
 
 .hero-lead {
-  max-width: 42ch;
-  margin-top: var(--space-5);
-  color: var(--ink-2);
-  font-size: 1.1875rem;
+  max-width: 44ch;
+  font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.3125rem);
 }
 
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-4) var(--space-6);
-  margin-top: var(--space-6);
+.hero-tags {
+  text-wrap: balance;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.hero-tags span {
+  white-space: nowrap;
+}
+
+.hero-price {
+  text-wrap: balance;
+  padding: 0.45rem 1.1rem;
+  border: 1px solid rgb(255 255 255 / 0.45);
+  border-radius: var(--radius-pill);
+  background: rgb(28 20 14 / 0.35);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .tel-link {
@@ -528,50 +593,25 @@ img.arch,
   color: var(--icon);
 }
 
-/* Deux arches côte à côte, hauteur bornée par l'écran : le héros tient
-   dans la première vue. Les classes portent sur l'image (ou le cadre en
-   attente), quel que soit l'élément qui l'enveloppe (<picture>). */
-.hero-media {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  align-items: end;
-  gap: var(--space-3);
-}
-
-.hero-media > * {
-  min-width: 0;
-}
-
-.hero-media .hero-arch-a {
-  grid-area: 1 / 1;
-  height: clamp(11rem, 32svh, 18rem);
-}
-
-.hero-media .hero-arch-b {
-  grid-area: 1 / 2;
-  height: clamp(8.5rem, 24svh, 13.5rem);
-}
-
-.hero-media .photo-pending {
-  min-height: 0;
-}
-
 /* ── Demande rapide ──────────────────────────────────────────────────── */
 .hero-request {
+  position: relative;
+  z-index: 1;
   width: var(--page);
-  margin-inline: auto;
+  margin: calc(-1 * clamp(4rem, 10svh, 5.5rem)) auto 0;
   display: grid;
   gap: var(--space-3);
-  padding-block: var(--space-4) var(--space-7);
+  padding-bottom: var(--space-5);
 }
 
 .quick {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-2);
   padding: var(--space-4);
   border: 1px solid var(--line);
-  border-radius: 1.25rem;
-  background: var(--paper-2);
+  border-radius: 1rem;
+  background: var(--card);
+  box-shadow: var(--shadow-raised);
 }
 
 .quick-field {
@@ -616,6 +656,7 @@ img.arch,
 .quick-note {
   color: var(--ink-2);
   font-size: 0.9375rem;
+  text-align: center;
 }
 
 .quick-price {
@@ -804,108 +845,296 @@ img.arch,
   100% { transform: scale(1.02); }
 }
 
-/* ── Accueil : les deux espaces ──────────────────────────────────────── */
-.space-band {
-  --accent: var(--gold);
-  display: grid;
-  gap: var(--space-6);
-  padding: clamp(3rem, 7vw, 6rem) max(1.25rem, (100vw - 80rem) / 2);
-  border-top: 1px solid var(--line);
-}
-
-.space-marrakech {
-  --accent: var(--rose);
-  background: var(--rose-bg);
-}
-
-.space-bali {
-  --accent: var(--jade);
-  background: var(--jade-bg);
-}
-
-.space-band-media {
-  display: block;
-}
-
-.space-band-media .photo {
-  aspect-ratio: 3 / 4;
-  height: auto;
-  max-height: 42rem;
-}
-
-.space-band h2 {
-  font-size: clamp(2.25rem, 1.5rem + 3.5vw, 4.25rem);
-  color: var(--accent);
-}
-
-.space-band h2 a {
-  text-decoration: none;
-}
-
-.space-band h2 a:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-}
-
-.space-band-tagline {
-  max-width: 42ch;
-  margin-top: var(--space-4);
-  font-size: 1.1875rem;
-}
-
-.equipment-lines {
-  display: grid;
-  margin: var(--space-6) 0;
-  padding: 0;
+/* ── Accueil : points forts ─────────────────────────────────────────── */
+.assurances {
+  width: var(--page);
+  margin: 0 auto;
+  padding: var(--space-4) 0 var(--space-6);
   list-style: none;
-  border-top: 1px solid var(--line);
-}
-
-.equipment-lines li {
-  display: flex;
-  gap: var(--space-3);
-  align-items: baseline;
-  padding-block: var(--space-3);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4) var(--space-5);
   border-bottom: 1px solid var(--line);
 }
 
-.equipment-lines .icon {
-  flex: none;
-  color: var(--accent);
-  transform: translateY(0.2em);
-}
+/* Six points forts : 1, 2, 3 puis 6 colonnes, jamais d'élément orphelin. */
+@media (min-width: 30em) { .assurances { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 56em) { .assurances { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 84em) { .assurances { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 
-.space-band-actions {
+.assurances li {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-6);
-}
-
-.space-band .text-link,
-.space-page .text-link {
-  color: var(--accent);
-}
-
-.space-band-strip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-3);
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.assurances .icon {
+  width: 1.6rem;
+  height: 1.6rem;
+  color: var(--icon);
+}
+
+.assurances span {
+  display: grid;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.assurances strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ── Accueil : cartes « destination » ──────────────────────────────── */
+.section-head {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+  text-align: center;
+}
+
+.section-head h2 {
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+}
+
+.destinations {
+  width: var(--page);
+  margin-inline: auto;
+  padding-block: var(--space-8) var(--space-7);
+}
+
+.destination-cards {
+  display: grid;
+  gap: var(--space-6);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.space-band-strip .photo {
-  aspect-ratio: 1;
-  height: auto;
-  border-radius: 0.5rem;
+.destination-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  min-width: 0;
 }
 
-.space-band-strip .photo-pending {
-  aspect-ratio: auto;
-  min-height: 8rem;
-  padding: var(--space-2);
-  font-size: 0.8125rem;
+.destination-marrakech { --accent: var(--rose); }
+.destination-bali { --accent: var(--jade); }
+.space-page.space-marrakech { --accent: var(--rose); }
+.space-page.space-bali { --accent: var(--jade); }
+
+.destination-media {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.destination-media .destination-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 450ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.destination-card:hover .destination-image {
+  transform: scale(1.03);
+}
+
+.destination-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'title' 'price' 'list' 'actions';
+  align-content: start;
+  gap: var(--space-4) var(--space-5);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.destination-title {
+  grid-area: title;
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.destination-title .kicker {
+  color: var(--accent);
+  letter-spacing: 0.18em;
+}
+
+.destination-title h3 {
+  font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.6rem);
+}
+
+.destination-title h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.destination-title h3 a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+}
+
+.destination-tagline {
+  color: var(--ink-2);
+}
+
+.destination-price {
+  grid-area: price;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-2);
+}
+
+@media (min-width: 30em) {
+  .destination-body {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'title price' 'list list' 'actions actions';
+  }
+
+  .destination-price {
+    display: grid;
+    justify-items: end;
+    text-align: right;
+  }
+}
+
+.price {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem);
+  font-weight: 500;
+  color: var(--ink);
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+.price-unit {
+  font-size: 0.65em;
+}
+
+.price-note {
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+
+.destination-body .destination-actions {
+  grid-area: actions;
+}
+
+.destination-highlights {
+  grid-area: list;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.destination-highlights li {
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--paper-2);
+  color: var(--ink);
+  font-size: 0.875rem;
+}
+
+.destination-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* ── Accueil : cartes cadeaux ──────────────────────────────────────── */
+.gift-band {
+  width: var(--page);
+  margin: var(--space-4) auto var(--space-8);
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--paper-3);
+}
+
+.gift-media {
+  min-height: 16rem;
+}
+
+.gift-media .gift-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gift-body {
+  display: grid;
+  align-content: center;
+  gap: var(--space-4);
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.gift-body h2 {
+  font-size: clamp(1.8rem, 1.3rem + 2vw, 2.75rem);
+}
+
+.gift-body > p:not([class]) {
+  max-width: 52ch;
+  color: var(--ink-2);
+}
+
+.gift-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+
+/* ── Barre « Réserver » fixe sur mobile ────────────────────────────── */
+.mobile-cta {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: var(--z-header);
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) 1.25rem calc(var(--space-3) + env(safe-area-inset-bottom));
+  background: var(--header-bg);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -8px 24px -16px rgb(73 57 47 / 0.4);
+}
+
+.mobile-cta .button {
+  flex: 1;
+}
+
+/* La barre fixe porte « Réserver » sur mobile : l'en-tête reste sur une ligne. */
+@media (max-width: 47.99em) {
+  body:has(.mobile-cta) .nav-list .button-small {
+    display: none;
+  }
+}
+
+@media (max-width: 47.99em) {
+  body:has(.mobile-cta) {
+    padding-bottom: 5.25rem;
+  }
+
+  html:has(.mobile-cta) {
+    scroll-padding-bottom: 6rem;
+  }
+}
+
+@media (min-width: 48em) {
+  .mobile-cta {
+    display: none;
+  }
 }
 
 /* ── Accueil : venir ─────────────────────────────────────────────────── */
@@ -961,6 +1190,8 @@ img.arch,
 }
 
 .space-tagline {
+  overflow-wrap: break-word;
+  hyphens: auto;
   font-family: var(--font-display);
   font-size: 1.35rem;
   line-height: 1.35;
@@ -1417,10 +1648,10 @@ img.arch,
 
 @media (min-width: 56em) {
   .quick {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
     align-items: center;
     padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
-    border-radius: var(--radius-pill);
+    border-radius: 1rem;
   }
 
   .quick-field + .quick-field {
@@ -1433,34 +1664,13 @@ img.arch,
 }
 
 @media (min-width: 64em) {
-  .hero {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    align-items: center;
+  .destination-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .hero-media .hero-arch-a {
-    height: clamp(18rem, 56svh, 34rem);
+  .gift-band {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   }
-
-  .hero-media .hero-arch-b {
-    height: clamp(13rem, 40svh, 24rem);
-  }
-
-  .space-band {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
-    grid-template-areas: 'media body' 'strip strip';
-    column-gap: clamp(3rem, 6vw, 7rem);
-    align-items: center;
-  }
-
-  .space-bali {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-    grid-template-areas: 'body media' 'strip strip';
-  }
-
-  .space-band-media { grid-area: media; }
-  .space-band-body { grid-area: body; }
-  .space-band-strip { grid-area: strip; }
 
   .space-hero {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
@@ -1506,7 +1716,7 @@ img.arch,
 }
 
 .hero-copy,
-.space-band-body,
+.destination-body,
 .space-hero-copy,
 .footer-inner > *,
 .contact-layout > * {

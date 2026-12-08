@@ -94,15 +94,15 @@ design:
     - Pas de logo dessiné qui se ferait passer pour celui du client ; logotype typographique provisoire.
   availableResources:
     - Maquette de la page d'accueil (image) — référence de structure et d'ambiance, pas un actif.
-    - 11 photos du client (WhatsApp, 1086 × 1448, sans EXIF) — 6 Bali, 5 Marrakech ; droits demandés, non approuvées.
+    - 11 photos du client (WhatsApp, 1086 × 1448, sans EXIF) — 6 Bali, 5 Marrakech ; 10 approuvées avec leurs droits le 2026-12-07, `bali-wc` exclue.
     - Aucun logo fourni à ce jour.
   allowGeneratedIllustrations: false
   motion: subtle
   selectedDirection:
-    id: d-nuit-de-hammam
-    decidedBy: propriétaire du dépôt (message du 2026-12-07)
-    decidedOn: '2026-12-07'
-    note: Refonte demandée (piste A jugée trop générique) ; piste D « Nuit de hammam » choisie parmi D et E, puis palette claire « Riviera » choisie le 2026-12-07 parmi Lagon, Sorbet et Riviera (couleurs de D jugées trop sombres). Choix d'orientation, pas une approbation du rendu.
+    id: maquette-ivoire-bronze
+    decidedBy: propriétaire du dépôt (messages du 2026-12-08)
+    decidedOn: '2026-12-08'
+    note: Refonte d'après la maquette du propriétaire (style moteur de recherche de voyage) — palette ivoire, sable, bronze et brun, Playfair Display et DM Sans, partie de la version Riviera versionnée ; sans logiciel de réservation (parcours par demande). Remplace la piste D et la palette Riviera (2026-12-07). Choix d'orientation, pas une approbation du rendu.
   renderApproval: null
 
 hosting:

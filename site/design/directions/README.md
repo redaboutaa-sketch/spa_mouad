@@ -91,3 +91,16 @@ Contrastes calculés pour chacune (texte ≥ 4,5:1, icônes et bordures de champ
 ≥ 3:1) : tous conformes.
 
 **Choix du propriétaire (2026-12-07) : Riviera**, reportée dans `src/styles/site.css`.
+
+## 2026-12-08 — refonte d'après la maquette du propriétaire
+Remplace la piste D et la palette Riviera. Palette ivoire `#faf8f4`, sable
+`#e9dfd2`, bronze `#a17d56` (accents), brun profond `#49392f` (texte, pied de
+page), blanc ; boutons bronze foncé `#8a6843` (texte blanc ≥ 4,5:1, le bronze
+de la maquette n'atteint pas ce contraste avec du blanc). Titres Playfair
+Display, texte DM Sans, boutons légèrement arrondis. Accueil : grande photo
+réelle voilée, barre de demande (destination, date, participants, durée),
+points forts, cartes « destination », aperçu animé, cartes cadeaux, venir ;
+barre « Réserver » fixe sur mobile. Sans logiciel de réservation : pas de
+disponibilités en temps réel, d'offres « Last Moment », d'avis, de compte
+client, de paiement ni de vente de carte cadeau en ligne. La piste D
+(`prototypes/direction-d.astro`, `directions/nuit-hammam.css`) est retirée.

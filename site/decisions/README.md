@@ -7,11 +7,12 @@ propositions : `2026-12-05-traduction-maquette.md`.
 
 | Date | Décision | Par | Porte | État |
 |---|---|---|---|---|
+| 2026-12-08 | Refonte d'après la **maquette du propriétaire** : palette **ivoire et bronze**, Playfair Display et DM Sans, partie de la version Riviera ; remplace Riviera et D ; n'approuve pas le rendu | Propriétaire du dépôt (messages du 2026-12-08 : « repars de la version actuellement versionnée », « la palette ivoire et bronze, comme la maquette ») | G2 — direction | **Décidé** |
+| 2026-12-08 | **Pas de logiciel de réservation** : parcours par demande, le spa confirme ; pas de disponibilités en temps réel, d'offres Last Moment, d'avis, de compte client ni de paiement en ligne | Propriétaire du dépôt (message du 2026-12-08 : « Pas de logiciel de reservation ») | Contenu | **Décidé** |
 | 2026-12-07 | Palette claire **Riviera** retenue (bleu ciel, cobalt, jaune soleil) à la place des couleurs sombres de D ; structure de D conservée ; n'approuve pas le rendu | Propriétaire du dépôt (message du 2026-12-07 : « Riviera ») | G2 — direction | **Décidé** |
 | 2026-12-07 | Refonte : piste **D — Nuit de hammam** retenue (`design.selectedDirection`), remplace A ; n'approuve pas le rendu | Propriétaire du dépôt (message du 2026-12-07) | G2 — direction | **Décidé** |
 | 2026-12-05 | Piste **A — Carnet de voyage** retenue (remplacée le 2026-12-07) (`design.selectedDirection`) ; ce choix n'approuve pas le rendu | Propriétaire du dépôt (message du 2026-12-05) | G2 — direction | **Décidé** |
 | — | Approbation du rendu final (`design.renderApproval`) après revue des captures | Propriétaire | G2 — rendu | **En attente** |
-| — | Approbation de chacune des 11 photos et de ses droits (`assets/registry.yaml`) ; exclusion proposée de `bali-wc` | Propriétaire | G4 — actifs | **En attente** |
 | — | Logo (fourni avec ses droits) ou maintien du logotype typographique provisoire | Propriétaire | G4 — actifs | **En attente** |
 | — | « Last Moment » : (a) lien vers l'outil de réservation, (b) bloc éditorial daté mis à jour à la main, (c) retiré | Propriétaire | Contenu | **En attente** — retiré en attendant |
 | — | URL de l'outil de réservation (et de l'espace client, de la vente de cartes cadeaux) | Propriétaire | Faits | **En attente** — liens vers la demande en attendant |
@@ -28,3 +29,4 @@ Documents :
 - `limites-moteur.md` — limites du moteur rencontrées, à remonter à l'usine.
 - `critique-2026-12-05.md` — critique du premier rendu complet.
 - `critique-2026-12-07.md` — critique du rendu piste D.
+- `critique-2026-12-08.md` — critique de la refonte ivoire et bronze.
