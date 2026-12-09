@@ -53,7 +53,7 @@ l'environnement de travail), certificat Let's Encrypt, DNS.
 - Mise à jour vers `spa-lille-preview-dc340f5fcf58` (bandeau d'accès libre) installée et active, conteneurs sains, `nginx -t` réussi (précédente : `86c3664c7774`) ; nouveau `compose.yaml` copié ; `https://spa.beaverdata.eu/` répond **200 sans identifiants**.
 - `spa-lille-preview-7e5437f2df6a` : archive construite par un agent sur le VPS (`/home/spa-dev/spa_mouad`), branche non poussée, jamais relue ici ; elle était active (constatée comme « précédente » à l'installation suivante), puis remplacée.
 - `spa-lille-preview-223e3ab14ef8` (refonte d'après la maquette, ivoire et bronze, 2026-12-08) : construite et auditée (`qa:release` : empreintes conformes, 30 contrôles, 0 bloquant) ; installée et active le 2026-12-08, conteneurs sains, `nginx -t` réussi (précédente : `7e5437f2df6a`).
-- `spa-lille-preview-30fb6eaf919e` (photos du héros corrigées en couleur, approuvées le 2026-12-09) : construite et auditée (`qa:release`) ; **installation non constatée**.
+- `spa-lille-preview-30fb6eaf919e` (photos du héros corrigées en couleur, approuvées le 2026-12-09) : construite et auditée (`qa:release`) ; installée et active le 2026-12-09, conteneurs sains, `nginx -t` réussi (précédente : `223e3ab14ef8`).
 
 Mise à jour : nouvelle archive → même commande `factory-deploy install … --activate`
 avec sa propre empreinte ; retour arrière : `FACTORY_ROOT=/opt/spa-mouad factory-deploy rollback --health http://127.0.0.1:18500/ --reload '…'`.
