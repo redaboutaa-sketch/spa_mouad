@@ -497,7 +497,7 @@ assets:
       status: granted
       scope: Publication sur le site web du spa (photos prises par le spa).
       evidenceRef: "droits de l'original `marrakech-jacuzzi` (message du propriétaire,
-        2026-12-07) ; la version corrigée reste à approuver"
+        2026-12-07) ; version corrigée approuvée le 2026-12-09 : « J'approuve les photos corrigées »"
       restrictions: []
       expires: null
     transformations:
@@ -508,8 +508,11 @@ assets:
           0.92."
       - op: compress
         note: JPEG progressif qualité 90.
-    status: candidate
-    decision: null
+    status: approved
+    decision:
+      by: propriétaire du dépôt
+      on: '2026-12-09'
+      note: Approbation écrite du 2026-12-09 (« J'approuve les photos corrigées »).
     observed:
       sha256: de4737e667abfb06ccf9f71c26a6e0a385901c479aa777e4b02231520808e308
       bytes: 218663
@@ -542,7 +545,7 @@ assets:
       status: granted
       scope: Publication sur le site web du spa (photos prises par le spa).
       evidenceRef: "droits de l'original `bali-jacuzzi` (message du propriétaire,
-        2026-12-07) ; la version corrigée reste à approuver"
+        2026-12-07) ; version corrigée approuvée le 2026-12-09 : « J'approuve les photos corrigées »"
       restrictions: []
       expires: null
     transformations:
@@ -553,8 +556,11 @@ assets:
           0.92."
       - op: compress
         note: JPEG progressif qualité 90.
-    status: candidate
-    decision: null
+    status: approved
+    decision:
+      by: propriétaire du dépôt
+      on: '2026-12-09'
+      note: Approbation écrite du 2026-12-09 (« J'approuve les photos corrigées »).
     observed:
       sha256: bcab2c3a48069f89fda4541c6a07abbf087b019fa0c059419269bb32849b880d
       bytes: 316853

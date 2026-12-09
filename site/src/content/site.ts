@@ -61,7 +61,7 @@ export const spaces: Record<SpaceId, Space> = {
     cardTagline: 'Une escapade orientale au cœur de Lille.',
     highlights: ['Jacuzzi', 'Hammam', 'Sauna', 'Espace détente privatif'],
     photos: [
-      { id: 'marrakech-jacuzzi', label: 'Jacuzzi éclairé, lit en fer forgé au fond' },
+      { id: 'marrakech-jacuzzi-cc', label: 'Jacuzzi éclairé, lit en fer forgé au fond' },
       { id: 'marrakech-salle-sauna', label: 'Salle du sauna, porte vitrée rouge' },
       { id: 'marrakech-hammam', label: 'Cabine de hammam derrière sa porte vitrée' },
       { id: 'marrakech-sauna-douche', label: 'Sauna et douche carrelée de noir' },
@@ -82,7 +82,7 @@ export const spaces: Record<SpaceId, Space> = {
     cardTagline: 'Une immersion tropicale pour oublier le quotidien.',
     highlights: ['Jacuzzi', 'Hammam', 'Sauna', 'Deux espaces détente', 'Lit de massage'],
     photos: [
-      { id: 'bali-jacuzzi', label: 'Jacuzzi sous le mur végétal' },
+      { id: 'bali-jacuzzi-cc', label: 'Jacuzzi sous le mur végétal' },
       { id: 'bali-lit-massage', label: 'Lit de massage dans l’alcôve de bambou' },
       { id: 'bali-hammam', label: 'Hammam carrelé, banquette en mosaïque' },
       { id: 'bali-douche', label: 'Douche à deux colonnes, carrelage bleu' },
