@@ -13,6 +13,8 @@ propositions : `2026-12-05-traduction-maquette.md`.
 | 2026-12-07 | Refonte : piste **D — Nuit de hammam** retenue (`design.selectedDirection`), remplace A ; n'approuve pas le rendu | Propriétaire du dépôt (message du 2026-12-07) | G2 — direction | **Décidé** |
 | 2026-12-05 | Piste **A — Carnet de voyage** retenue (remplacée le 2026-12-07) (`design.selectedDirection`) ; ce choix n'approuve pas le rendu | Propriétaire du dépôt (message du 2026-12-05) | G2 — direction | **Décidé** |
 | — | Approbation du rendu final (`design.renderApproval`) après revue des captures | Propriétaire | G2 — rendu | **En attente** |
+| — | Photos du héros **corrigées en couleur** (`marrakech-jacuzzi-cc`, `bali-jacuzzi-cc`, candidates du 2026-12-09) : approuver pour remplacer les originales, ou rejeter | Propriétaire | G4 — actifs | **En attente** |
+| 2026-12-09 | Demande d'utiliser l'**image IA de la maquette** comme héros : non retenue par l'agent — une image générée présentée comme le spa tromperait les clients (invariant 7, règle `asset.generated-misleading`) ; photos réelles corrigées en couleur proposées à la place | Demande du propriétaire du dépôt (2026-12-09), refus motivé de l'agent | G4 — actifs | **Non appliquée** |
 | — | Logo (fourni avec ses droits) ou maintien du logotype typographique provisoire | Propriétaire | G4 — actifs | **En attente** |
 | — | « Last Moment » : (a) lien vers l'outil de réservation, (b) bloc éditorial daté mis à jour à la main, (c) retiré | Propriétaire | Contenu | **En attente** — retiré en attendant |
 | — | URL de l'outil de réservation (et de l'espace client, de la vente de cartes cadeaux) | Propriétaire | Faits | **En attente** — liens vers la demande en attendant |
